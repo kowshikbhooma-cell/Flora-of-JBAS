@@ -1,0 +1,4683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Flora Repository | J.B.A.S. College for Women</title>
+  
+  <!-- Tailwind CSS & Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            botanical: {
+              50: '#f2f8f5',
+              100: '#deeee4',
+              200: '#bfdcce',
+              600: '#2d6a4f',
+              700: '#1b4332',
+              800: '#143728',
+              900: '#081c15',
+            },
+            gold: {
+              500: '#b38234',
+              600: '#966d2b',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            cinzel: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Superb Herbarium Parchment Background */
+    body { 
+      background-color: #F8F7F3; 
+      background-image: 
+        radial-gradient(#1b4332 0.7px, transparent 0.7px), 
+        radial-gradient(#b38234 0.7px, #F8F7F3 0.7px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif; 
+      color: #1c2620;
+    }
+    
+    .hero-banner {
+      background: radial-gradient(circle at 85% 20%, rgba(45, 106, 79, 0.45), transparent 50%),
+                  linear-gradient(135deg, #061710 0%, #103022 55%, #1b4332 100%);
+      border-bottom: 2px solid #b38234;
+    }
+
+    .plant-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(4px);
+      border: 1px solid #dce8e0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .plant-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 28px -6px rgba(16, 48, 34, 0.14);
+      border-color: #2d6a4f;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .img-shimmer {
+      background: linear-gradient(90deg, #e7efe9 25%, #f4f8f5 50%, #e7efe9 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.6s infinite linear;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #a7c4b5; border-radius: 4px; }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+  <!-- Top Academic Notification Banner -->
+  <header class="bg-botanical-900 text-stone-300 text-xs py-2 px-4 border-b border-botanical-800 text-center tracking-wide font-medium">
+    Accredited by NAAC in 2022 with <span class="text-amber-300 font-bold">A++ Grade (4th Cycle)</span> • Affiliated to University of Madras • Autonomous College
+  </header>
+
+  <!-- Institutional College Header -->
+  <div class="bg-white/95 backdrop-blur-sm border-b border-stone-200 py-4 px-4 sm:px-8 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4 text-center md:text-left">
+        <img src="jbass-lohoo.png" alt="JBAS College Logo" class="h-20 sm:h-24 object-contain shadow-sm rounded-full p-1 border border-stone-200" onerror="this.src='https://placehold.co/100x100/143728/ffffff?text=SIET'">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-800 block">S.I.E.T. CAMPUS • CHENNAI 600018</span>
+          <h1 class="text-lg sm:text-2xl font-bold font-cinzel text-stone-900 leading-tight">
+            JUSTICE BASHEER AHMED SAYEED COLLEGE FOR WOMEN
+          </h1>
+          <p class="text-xs sm:text-sm font-medium text-stone-600">
+            (Autonomous) • <span class="text-botanical-700 font-bold">Department of Botany</span>
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="text-right hidden lg:block text-xs text-stone-500">
+          <p class="font-semibold text-stone-700">Campus Botanical Flora Register</p>
+          <p>Curated with Phyto Carto</p>
+        </div>
+        <div class="bg-botanical-50 border border-botanical-200 text-botanical-800 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+          Official Flora Register
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-banner text-white py-12 px-4 relative">
+    <div class="max-w-4xl mx-auto text-center space-y-4">
+      <div class="inline-flex items-center gap-2 bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 px-3.5 py-1 rounded-full text-xs font-medium uppercase tracking-wider shadow-inner">
+        <i data-lucide="sprout" class="w-3.5 h-3.5"></i>
+        Digital Campus Herbarium &amp; Specimen Archive
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-serif tracking-tight font-medium">
+        Biodiversity &amp; Flora Repository of J.B.A.S.
+      </h2>
+      <p class="text-stone-300 text-sm max-w-2xl mx-auto font-light leading-relaxed">
+        Comprehensive morphological keys, high-resolution botanical imagery, environmental profiles, and individual geographical maps. Scan physical QR tags across campus for instant field identification.
+      </p>
+
+      <!-- Live Search Box -->
+      <div class="pt-4 max-w-2xl mx-auto relative">
+        <div class="relative flex items-center">
+          <i data-lucide="search" class="w-5 h-5 absolute left-4 text-stone-400"></i>
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search scientific name, common name, Tamil name, or family..." 
+            class="w-full pl-12 pr-10 py-3.5 rounded-xl bg-white text-stone-900 shadow-xl border-2 border-emerald-500/40 focus:outline-none focus:border-emerald-500 text-sm placeholder:text-stone-400 transition"
+          >
+          <button id="clearSearchBtn" class="absolute right-3.5 text-stone-400 hover:text-stone-600 hidden">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Strip -->
+      <div class="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto text-center">
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg py-2 border border-white/10">
+          <span class="block text-2xl font-bold font-serif text-amber-300" id="statSpecies">82</span>
+          <span class="text-[11px] text-stone-300 uppercase tracking-wider">Cataloged Species</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg py-2 border border-white/10">
+          <span class="block text-2xl font-bold font-serif text-amber-300" id="statFamilies">41</span>
+          <span class="text-[11px] text-stone-300 uppercase tracking-wider">Plant Families</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg py-2 border border-white/10">
+          <span class="block text-2xl font-bold font-serif text-amber-300" id="statLocations">21</span>
+          <span class="text-[11px] text-stone-300 uppercase tracking-wider">Campus Zones</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg py-2 border border-white/10">
+          <span class="block text-2xl font-bold font-serif text-amber-300">100%</span>
+          <span class="text-[11px] text-stone-300 uppercase tracking-wider">Geotagged</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Controls Toolbar -->
+  <section class="bg-white border-b border-stone-200 sticky top-0 z-20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <!-- Habit Filter Tabs -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="habitFilters">
+        <button data-filter="all" class="filter-habit active px-3.5 py-1.5 rounded-full bg-botanical-700 text-white font-medium hover:bg-botanical-800 transition shadow-sm">All Flora</button>
+        <button data-filter="tree" class="filter-habit px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-700 font-medium hover:bg-stone-200 transition">Trees</button>
+        <button data-filter="shrub" class="filter-habit px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-700 font-medium hover:bg-stone-200 transition">Shrubs</button>
+        <button data-filter="herb" class="filter-habit px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-700 font-medium hover:bg-stone-200 transition">Herbs</button>
+        <button data-filter="palm" class="filter-habit px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-700 font-medium hover:bg-stone-200 transition">Palms</button>
+        <button data-filter="climber" class="filter-habit px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-700 font-medium hover:bg-stone-200 transition">Climbers</button>
+      </div>
+
+      <!-- Family & Zone Selectors -->
+      <div class="flex items-center gap-2">
+        <select id="familySelect" class="bg-stone-50 border border-stone-300 text-stone-700 py-1.5 px-3 rounded-lg focus:outline-none focus:border-botanical-700 text-xs">
+          <option value="all">All Botanical Families</option>
+        </select>
+        <select id="zoneSelect" class="bg-stone-50 border border-stone-300 text-stone-700 py-1.5 px-3 rounded-lg focus:outline-none focus:border-botanical-700 text-xs">
+          <option value="all">All Campus Locations</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Species Catalog Grid -->
+  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="text-xs uppercase tracking-wider font-bold text-stone-600">
+        Showing <span id="recordCount" class="text-botanical-700 font-black text-sm">82</span> Cataloged Botanical Records
+      </h3>
+      <span class="text-xs text-stone-500">Click any card for full morphology, HD photos &amp; GPS</span>
+    </div>
+
+    <!-- Plant Cards Grid -->
+    <div id="plantGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-stone-300 p-8">
+      <i data-lucide="leaf" class="w-12 h-12 text-stone-300 mx-auto mb-3"></i>
+      <h4 class="text-stone-700 font-serif text-lg font-bold">No botanical specimens matched your query</h4>
+      <p class="text-stone-500 text-xs mt-1">Try resetting the filters or checking your spelling.</p>
+      <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 bg-botanical-700 text-white rounded-lg text-xs font-semibold">Reset All Filters</button>
+    </div>
+  </main>
+
+  <!-- Specimen Detail Modal -->
+  <div id="specimenModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-5 hidden">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl custom-scrollbar flex flex-col">
+      
+      <!-- Modal Header -->
+      <div class="bg-botanical-900 text-white p-5 sticky top-0 z-10 flex items-start justify-between border-b border-botanical-800 shadow-md">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="modalAccession" class="px-2.5 py-0.5 rounded text-[10px] font-mono tracking-widest bg-emerald-800 text-emerald-200 uppercase font-semibold">JBAS-BOT-001</span>
+            <span id="modalFamilyBadge" class="text-xs font-semibold text-amber-300">Family</span>
+          </div>
+          <h2 id="modalBinomial" class="text-xl sm:text-2xl font-serif italic text-white font-bold leading-tight">Scientific Name</h2>
+          <p id="modalCommonAndTamil" class="text-xs sm:text-sm text-stone-300 mt-0.5 font-medium">Common Name • Tamil Name</p>
+        </div>
+        <button onclick="closeModal()" class="text-stone-300 hover:text-white p-1 rounded-full hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 space-y-6">
+
+        <!-- Top Section: Specimen Photo & Core Taxonomic Specs -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Image Container (Click to zoom HD) -->
+          <div onclick="openLightbox()" title="Click to view full resolution" class="md:col-span-1 rounded-xl overflow-hidden border border-stone-200 bg-stone-100 h-60 md:h-full relative shadow-inner cursor-zoom-in group">
+            <img id="modalImage" src="" alt="Specimen Photo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            <span class="absolute bottom-2 left-2 bg-black/65 text-white text-[10px] px-2 py-0.5 rounded flex items-center gap-1">
+              <i data-lucide="zoom-in" class="w-3 h-3"></i> Click to Zoom HD
+            </span>
+          </div>
+
+          <!-- Quick Taxonomic Specs -->
+          <div class="md:col-span-2 grid grid-cols-2 gap-3 bg-stone-50 p-4 rounded-xl border border-stone-200 text-xs">
+            <div>
+              <span class="block text-stone-400 font-semibold uppercase text-[10px]">Habit / Growth Form</span>
+              <span id="modalHabit" class="font-bold text-stone-800 text-sm">Tree</span>
+            </div>
+            <div>
+              <span class="block text-stone-400 font-semibold uppercase text-[10px]">Genus</span>
+              <span id="modalGenus" class="font-bold text-stone-800 text-sm italic">Genus</span>
+            </div>
+            <div>
+              <span class="block text-stone-400 font-semibold uppercase text-[10px]">Audit Map Symbol</span>
+              <span id="modalSymbol" class="font-bold text-stone-800">—</span>
+            </div>
+            <div>
+              <span class="block text-stone-400 font-semibold uppercase text-[10px]">Department</span>
+              <span class="font-bold text-botanical-700">Botany (JBAS)</span>
+            </div>
+            <div class="col-span-2 pt-2 border-t border-stone-200">
+              <span class="block text-stone-400 font-semibold uppercase text-[10px] mb-1">Campus Locations &amp; Count</span>
+              <div id="modalLocations" class="flex flex-wrap gap-1.5">
+                <!-- Location Pills -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Morphological Description -->
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 text-xs space-y-3">
+          <h4 class="font-bold text-botanical-800 uppercase tracking-wider flex items-center gap-1.5 text-xs">
+            <i data-lucide="microscope" class="w-4 h-4 text-emerald-600"></i> Morphological Description
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-stone-700 leading-relaxed">
+            <div><strong>Height &amp; Form:</strong> <span id="modalHeight">—</span></div>
+            <div><strong>Bark:</strong> <span id="modalBark">—</span></div>
+            <div><strong>Leaves &amp; Foliage:</strong> <span id="modalLeaves">—</span></div>
+            <div><strong>Stem &amp; Roots:</strong> <span id="modalStemRoots">—</span></div>
+            <div><strong>Flowers &amp; Inflorescence:</strong> <span id="modalFlowers">—</span></div>
+            <div><strong>Fruit &amp; Seeds:</strong> <span id="modalFruits">—</span></div>
+          </div>
+        </div>
+
+        <!-- 2. Ecological & Environmental Details -->
+        <div class="bg-emerald-50/50 border border-emerald-100 rounded-xl p-4 text-xs space-y-2">
+          <h4 class="font-bold text-botanical-800 uppercase tracking-wider flex items-center gap-1.5 text-xs">
+            <i data-lucide="sun" class="w-4 h-4 text-emerald-600"></i> Ecological &amp; Environmental Details
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-stone-700 leading-relaxed">
+            <div><strong>Preferred Habitat:</strong> <span id="modalHabitat">—</span></div>
+            <div><strong>Soil Type:</strong> <span id="modalSoil">—</span></div>
+            <div><strong>Light &amp; Water:</strong> <span id="modalLightWater">—</span></div>
+            <div><strong>Temperature &amp; Pollination:</strong> <span id="modalTempPollination">—</span></div>
+          </div>
+        </div>
+
+        <!-- 3. Uses & Importance -->
+        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-4 text-xs space-y-2">
+          <h4 class="font-bold text-amber-900 uppercase tracking-wider flex items-center gap-1.5 text-xs">
+            <i data-lucide="activity" class="w-4 h-4 text-amber-700"></i> Uses &amp; Importance
+          </h4>
+          <div id="modalUsesBox" class="space-y-1.5 text-stone-800 leading-relaxed">
+            <!-- Uses dynamically injected -->
+          </div>
+        </div>
+
+        <!-- 4. Interactive Google Maps Embed with Individual Map URL Support -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-stone-600 flex items-center gap-1.5">
+              <i data-lucide="map" class="w-4 h-4 text-emerald-600"></i> Specific Location Map
+            </h4>
+            <a id="modalMapDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-botanical-700 hover:text-botanical-900 flex items-center gap-1">
+              Open in Google Maps <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <div class="w-full h-64 rounded-xl overflow-hidden border border-stone-300 shadow-inner bg-stone-100 relative">
+            <iframe 
+              id="modalMapIframe"
+              width="100%" 
+              height="100%" 
+              style="border:0;" 
+              loading="lazy" 
+              allowfullscreen 
+              referrerpolicy="no-referrer-when-downgrade"
+              src=""
+            ></iframe>
+          </div>
+          <p class="text-[11px] text-stone-400 mt-1 italic">
+            Centred at Justice Basheer Ahmed Sayeed College for Women, 56 K.B. Dasan Road, Teynampet, Chennai.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-stone-50 px-6 py-4 border-t border-stone-200 flex items-center justify-between text-xs text-stone-500">
+        <span>Curated by Department of Botany &amp; Phyto Carto</span>
+        <button onclick="closeModal()" class="px-4 py-2 bg-stone-800 text-white rounded-lg font-medium hover:bg-stone-900 transition">Close Dossier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen HD Image Lightbox -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 bg-black/90 z-[60] hidden flex items-center justify-center p-4 cursor-zoom-out">
+    <button onclick="closeLightbox()" class="absolute top-5 right-5 text-white/80 hover:text-white p-2 rounded-full bg-white/10">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-5xl max-h-[90vh] flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="Full Resolution Specimen" class="max-w-full max-h-[82vh] rounded-xl shadow-2xl object-contain">
+      <p id="lightboxCaption" class="text-white/90 font-serif italic text-sm mt-3"></p>
+    </div>
+  </div>
+
+  <!-- Footer with Credentials -->
+  <footer class="bg-stone-900 text-stone-400 text-xs border-t border-stone-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- College Address -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-cinzel text-white uppercase tracking-wider font-bold">J.B.A.S. College for Women</h4>
+        <p class="text-stone-400 leading-relaxed">
+          (Autonomous) • Affiliated to University of Madras<br>
+          Accredited by NAAC with <strong>A++ Grade</strong> (4th Cycle, 2022)<br>
+          56 K.B. Dasan Road, Teynampet,<br>
+          Chennai - 600018, Tamil Nadu, India.
+        </p>
+        <p class="text-stone-400">
+          <strong>Tel:</strong> +91 44 2432 8052<br>
+          <strong>Email:</strong> <a href="mailto:info@jbascollege.edu.in" class="text-emerald-400 hover:underline">info@jbascollege.edu.in</a>
+        </p>
+      </div>
+
+      <!-- Department of Botany -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-serif text-white uppercase tracking-wider font-bold">Department of Botany</h4>
+        <p class="text-stone-400 leading-relaxed">
+          Dedicated to academic excellence, floristic conservation, and environmental education. The campus green canopy serves as an open-air laboratory for biodiversity observation.
+        </p>
+        <div class="bg-stone-800/80 p-3 rounded-lg border border-stone-700/60">
+          <span class="block text-stone-300 font-semibold mb-0.5">Physical Tagging Protocol</span>
+          <p class="text-[11px] text-stone-400">QR code plaques attached to trees deep-link directly to this register for field botany identification.</p>
+        </div>
+      </div>
+
+      <!-- Project Credit: Phyto Carto -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-cinzel text-white uppercase tracking-wider font-bold">Phyto Carto</h4>
+        <p class="text-stone-400 leading-relaxed">
+          This digital campus tree repository, taxonomic mapping, and geotagging initiative was designed and presented by <strong>Phyto Carto</strong>.
+        </p>
+        <div class="space-y-1 text-stone-300 bg-stone-800/80 p-3 rounded-lg border border-stone-700/60">
+          <p class="flex items-center gap-2">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>phytocarto@gmail.com</span>
+          </p>
+          <p class="flex items-center gap-2">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>+91 98401 70841 | +91 82489 08785</span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="border-t border-stone-800 py-4 px-4 text-center text-stone-500 text-[11px]">
+      © 2026 Justice Basheer Ahmed Sayeed College for Women (Autonomous) • Plant Repository by Phyto Carto • All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Complete 82-Species Botanical Database -->
+  <script>
+    const CAMPUS_PLANTS = [
+  {
+    "id": "JBAS-BOT-001",
+    "sno": 1,
+    "binomial": "Barleria cristata",
+    "common": "Philippine Violet, Bluebell Barleria",
+    "vernacular": "டிசம்பர் பூ (December Poo)",
+    "family": "Acanthaceae",
+    "genus": "Barleria",
+    "habit": "Shrub",
+    "symbol": "Dot",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Backside Of Botany Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1–2 meters tall; compact erect or spreading shrub",
+      "bark": "Thin, greyish-brown; young stems hairy and greenish",
+      "leaves": "Simple, opposite, elliptic-oblong (4–10 cm), entire margin, dark green above, paler beneath, pinnate venation",
+      "stemRoots": "Woody branched stems with dense foliage; fibrous branched root system",
+      "flowers": "Funnel-shaped violet, pink, or white flowers in axillary cymes; bilateral symmetry; insect-pollinated",
+      "fruitsSeeds": "Ellipsoid 4-seeded capsule (1.5 cm) with explosive dehiscence; flat silky-hairy seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical scrublands, hedges, and landscaped institutional gardens",
+      "soil": "Well-drained loamy to sandy garden soils",
+      "lightWater": "Full sun to partial shade; moderate watering, fairly drought-tolerant",
+      "tempPollinators": "18°C to 35°C; Pollinated by bees, butterflies, and hawk moths"
+    },
+    "uses": {
+      "edible": "Not typically consumed as food",
+      "medicinal": "Roots and leaves used traditionally for swellings, snakebites, coughs, and dental pain",
+      "culturalEconomic": "Popular winter-blooming ornamental in South India; flowers strung into garlands in December"
+    },
+    "wikiQuery": "Barleria cristata"
+  },
+  {
+    "id": "JBAS-BOT-002",
+    "sno": 67,
+    "binomial": "Ruellia brittoniana",
+    "common": "Mexican Petunia, Britton's Wild Petunia",
+    "vernacular": "மெக்சிகன் பெட்டூனியா",
+    "family": "Acanthaceae",
+    "genus": "Ruellia",
+    "habit": "Herb",
+    "symbol": "Dot",
+    "color": "Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.3–1 meter tall; upright perennial herb/subshrub",
+      "bark": "Herbaceous, smooth, often purple-tinged stems",
+      "leaves": "Simple, opposite, narrow lance-shaped (10–25 cm), entire or slightly wavy margin, prominent veins",
+      "stemRoots": "Square-to-rounded upright stems; spreading rhizomatous root system",
+      "flowers": "Trumpet-shaped violet-blue, pink, or white flowers (5 cm); radial-to-bilateral symmetry; solitary or cymose",
+      "fruitsSeeds": "Cylindrical brown capsule splitting explosively when dry; tiny flat seeds"
+    },
+    "ecology": {
+      "habitat": "Warm humid gardens, borders, and moist urban microclimates",
+      "soil": "Adaptable to sandy, loamy, or clayey moist soils",
+      "lightWater": "Full sun to partial shade; thrives with moderate to high moisture",
+      "tempPollinators": "20°C to 38°C; Attracts butterflies, bees, and sunbirds"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Used in folk medicine for mild anti-inflammatory and analgesic properties",
+      "culturalEconomic": "Hardy low-maintenance ornamental border plant for campus landscaping"
+    },
+    "wikiQuery": "Ruellia simplex"
+  },
+  {
+    "id": "JBAS-BOT-003",
+    "sno": 68,
+    "binomial": "Ruellia humilis",
+    "common": "Fringe-leaf Wild Petunia, Hairy Wild Petunia",
+    "vernacular": "காட்டு பெட்டூனியா",
+    "family": "Acanthaceae",
+    "genus": "Ruellia",
+    "habit": "Herb",
+    "symbol": "Dot",
+    "color": "Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.2–0.6 meters tall; low-growing perennial herb",
+      "bark": "Herbaceous, finely hairy green stems",
+      "leaves": "Simple, opposite, ovate to elliptic (3–7 cm), ciliate (hairy) margins, sessile or short-petioled",
+      "stemRoots": "Branched pubescent stems; fibrous perennial rootstock",
+      "flowers": "Tubular lavender-blue to pale violet flowers (4–5 cm), axillary, short-lived daily blooms",
+      "fruitsSeeds": "Small club-shaped dry capsule; flattened brown seeds dispersed ballistically"
+    },
+    "ecology": {
+      "habitat": "Open sunny borders, dry lawns, and rock gardens",
+      "soil": "Well-drained dry to medium sandy or rocky loam",
+      "lightWater": "Full sun to light shade; low to moderate water requirements",
+      "tempPollinators": "18°C to 36°C; Pollinated by bumblebees, solitary bees, and butterflies"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Limited traditional use as a minor herbal soothing agent",
+      "culturalEconomic": "Valuable urban pollinator support plant and groundcover"
+    },
+    "wikiQuery": "Ruellia humilis"
+  },
+  {
+    "id": "JBAS-BOT-004",
+    "sno": 69,
+    "binomial": "Sagittaria sagittifolia",
+    "common": "Arrowhead, Duck Potato",
+    "vernacular": "அம்பு இலை செடி",
+    "family": "Alismataceae",
+    "genus": "Sagittaria",
+    "habit": "Herb",
+    "symbol": "Small Square",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "0+0"
+      },
+      {
+        "zone": "Commerce, Psychology",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.3–0.9 meters tall; emergent aquatic perennial herb",
+      "bark": "Soft, spongy, air-filled herbaceous petioles",
+      "leaves": "Distinctive arrowhead-shaped (sagittate) emergent blades (10–25 cm), smooth margin, parallel-arcuate venation",
+      "stemRoots": "Submerged rhizomes producing starchy edible tubers; fibrous aquatic roots",
+      "flowers": "White 3-petaled flowers with purple base in whorled racemes; radial symmetry; unisexual",
+      "fruitsSeeds": "Clustered globose heads of flattened winged achenes; water-dispersed"
+    },
+    "ecology": {
+      "habitat": "Freshwater ponds, marshy edges, and ornamental campus water bodies",
+      "soil": "Submerged muddy, silty, or clay-rich aquatic substrates",
+      "lightWater": "Full sun to partial shade; requires standing shallow water",
+      "tempPollinators": "15°C to 32°C; Pollinated by flies, bees, and aquatic insects"
+    },
+    "uses": {
+      "edible": "Starchy underground tubers are edible when cooked (roasted or boiled)",
+      "medicinal": "Traditionally used in Asian herbalism for cooling, skin ailments, and digestive support",
+      "culturalEconomic": "Ornamental aquatic plant and natural bio-filter for campus ponds"
+    },
+    "wikiQuery": "Sagittaria sagittifolia"
+  },
+  {
+    "id": "JBAS-BOT-005",
+    "sno": 2,
+    "binomial": "Achyranthes aspera",
+    "common": "Prickly Chaff Flower, Devil's Horsewhip",
+    "vernacular": "நாயுருவி (Nayuruvi)",
+    "family": "Amaranthaceae",
+    "genus": "Achyranthes",
+    "habit": "Herb",
+    "symbol": "Big Dot",
+    "color": "Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Backside Of Botany Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.5–1.5 meters tall; erect stiff perennial herb",
+      "bark": "Herbaceous to slightly woody at base; ribbed, swollen nodes",
+      "leaves": "Simple, opposite, obovate to elliptic (3–10 cm), velvety-pubescent, entire wavy margin",
+      "stemRoots": "Angular branched stems; deep stout taproot",
+      "flowers": "Small greenish-white deflexed flowers in long terminal spikes (up to 40 cm); spiny bracteoles",
+      "fruitsSeeds": "Oblong utricle enclosed in spiny perianth; dispersed by sticking to clothing and animal fur (epizoochory)"
+    },
+    "ecology": {
+      "habitat": "Roadsides, field edges, wastelands, and garden perimeters",
+      "soil": "Adaptable to dry, disturbed, sandy, or loamy soils",
+      "lightWater": "Full sun to partial shade; very low water needs",
+      "tempPollinators": "20°C to 40°C; Wind and small insect-pollinated"
+    },
+    "uses": {
+      "edible": "Young tender leaves occasionally cooked as leafy greens",
+      "medicinal": "Key Tamil Siddha herb; diuretic, astringent, used for kidney stones, toothaches (stems as toothbrush), and wound healing",
+      "culturalEconomic": "Widely used in traditional Indian rituals and herbal pharmacies"
+    },
+    "wikiQuery": "Achyranthes aspera"
+  },
+  {
+    "id": "JBAS-BOT-006",
+    "sno": 26,
+    "binomial": "Crinum asiaticum",
+    "common": "Giant Crinum Lily, Poison Bulb",
+    "vernacular": "விஷமூங்கில் (Vishamungil)",
+    "family": "Amaryllidaceae",
+    "genus": "Crinum",
+    "habit": "Herb",
+    "symbol": "Big Square",
+    "color": "Blue",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1–1.5 meters tall; large rosette bulbous perennial",
+      "bark": "Fleshy pseudostem formed by overlapping leaf bases",
+      "leaves": "Strap-shaped, fleshy, glossy green (up to 1.2 m long), entire margin, parallel venation",
+      "stemRoots": "Large tunicate underground bulb; thick fleshy contractile roots",
+      "flowers": "Fragrant white spider-like flowers with 6 narrow reflexed petals in large umbels on stout scapes",
+      "fruitsSeeds": "Large subglobose fleshy green capsule with 1–few large spongy corky seeds; water/gravity dispersed"
+    },
+    "ecology": {
+      "habitat": "Coastal regions, tropical gardens, and moist campus lawns",
+      "soil": "Rich, moist, well-drained loamy or sandy soil",
+      "lightWater": "Full sun to partial shade; moderate to regular watering",
+      "tempPollinators": "20°C to 36°C; Pollinated by nocturnal hawk moths and bees"
+    },
+    "uses": {
+      "edible": "Not edible (contains toxic lycorine alkaloids)",
+      "medicinal": "Warmed leaves and crushed bulbs applied externally as poultices for joint sprains, swellings, and earaches",
+      "culturalEconomic": "Dramatic architectural foliage plant for institutional landscaping"
+    },
+    "wikiQuery": "Crinum asiaticum"
+  },
+  {
+    "id": "JBAS-BOT-007",
+    "sno": 43,
+    "binomial": "Lannea coromandelica",
+    "common": "Indian Ash Tree, Wodier",
+    "vernacular": "உதியன் (Odhi / Uthiyan)",
+    "family": "Anacardiaceae",
+    "genus": "Lannea",
+    "habit": "Tree",
+    "symbol": "Plus",
+    "color": "Brown",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Volleyball Ground",
+        "count": "0+1"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "1"
+      },
+      {
+        "zone": "Around Mosque",
+        "count": "6"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Of Electronic Science",
+        "count": "Present"
+      },
+      {
+        "zone": "Diamond Jubilee Block",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "10–15 meters tall; deciduous spreading tree",
+      "bark": "Ash-grey to brown, smooth when young, exfoliating in irregular plates with age; exudes gum",
+      "leaves": "Compound (imparipinnate), 5–9 ovate-lanceolate leaflets, crowded at branch ends, deciduous in dry season",
+      "stemRoots": "Stout woody trunk; deep spreading taproot system",
+      "flowers": "Small yellowish-green unisexual flowers in drooping racemes appearing before new leaves",
+      "fruitsSeeds": "Small red-to-purple oblong fleshy drupe (1 cm); 1 hard seed; bird-dispersed"
+    },
+    "ecology": {
+      "habitat": "Dry deciduous forests, avenue plantings, and campus grounds",
+      "soil": "Tolerates poor, rocky, sandy, or clayey well-drained soils",
+      "lightWater": "Full sun; drought-tolerant once established",
+      "tempPollinators": "20°C to 42°C; Pollinated by bees and small insects"
+    },
+    "uses": {
+      "edible": "Bark gum (Jhingan gum) used in confectionery; young leaves occasionally browsed",
+      "medicinal": "Astringent bark decoction used for ulcers, sores, toothaches, and sprains",
+      "culturalEconomic": "Provides light timber, industrial gum, and valuable urban shade"
+    },
+    "wikiQuery": "Lannea coromandelica"
+  },
+  {
+    "id": "JBAS-BOT-008",
+    "sno": 46,
+    "binomial": "Mangifera indica",
+    "common": "Mango Tree",
+    "vernacular": "மாமரம் (Maa Maram)",
+    "family": "Anacardiaceae",
+    "genus": "Mangifera",
+    "habit": "Tree",
+    "symbol": "Plus",
+    "color": "Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Basket Ball Ground",
+        "count": "1"
+      },
+      {
+        "zone": "Volleyball Ground",
+        "count": "3"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "1"
+      },
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "10–25 meters tall; large dense evergreen canopy tree",
+      "bark": "Thick, dark grey-brown, rough with longitudinal fissures",
+      "leaves": "Simple, alternate, lanceolate (15–30 cm), leathery, glossy dark green (reddish when young), pinnate venation",
+      "stemRoots": "Massive woody trunk; deep taproot up to 6 m with wide lateral feeders",
+      "flowers": "Tiny fragrant yellowish-pink flowers in large terminal panicles; radial symmetry",
+      "fruitsSeeds": "Large fleshy drupe (mango), green to yellow-orange; 1 large flattened fibrous stone"
+    },
+    "ecology": {
+      "habitat": "Tropical and subtropical plains, orchards, and institutional campuses",
+      "soil": "Deep, well-drained alluvial or loamy soils",
+      "lightWater": "Full sun; moderate watering, drought-hardy when mature",
+      "tempPollinators": "20°C to 42°C; Pollinated by flies, bees, and beetles"
+    },
+    "uses": {
+      "edible": "Ripe and unripe fruits eaten fresh, in pickles, juices, and desserts",
+      "medicinal": "Rich in mangiferin antioxidants; leaves used in folk remedies for blood sugar regulation; bark is astringent",
+      "culturalEconomic": "National fruit of India; leaves hung as auspicious festoons (thoranam); high economic value"
+    },
+    "wikiQuery": "Mangifera indica"
+  },
+  {
+    "id": "JBAS-BOT-009",
+    "sno": 4,
+    "binomial": "Annona reticulata",
+    "common": "Custard Apple, Bullock's Heart, Ramphal",
+    "vernacular": "ராமா சீத்தா (Rama Seetha)",
+    "family": "Annonaceae",
+    "genus": "Annona",
+    "habit": "Tree",
+    "symbol": "Star",
+    "color": "Light red / Pink",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "5–10 meters tall; small deciduous/semi-evergreen tree",
+      "bark": "Light brown, smooth to shallowly fissured with lenticels",
+      "leaves": "Simple, alternate, oblong-lanceolate (10–20 cm), pointed tip, aromatic when crushed, entire margin",
+      "stemRoots": "Slender woody trunk with spreading branches; shallow-to-moderate taproot",
+      "flowers": "Drooping, fragrant greenish-yellow flowers with 3 fleshy outer petals in small clusters",
+      "fruitsSeeds": "Heart-shaped reddish-brown aggregate fruit (8–12 cm) with smooth reticulated skin and sweet creamy pulp; glossy black seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical home gardens, orchards, and campus grounds",
+      "soil": "Well-drained loamy, sandy, or slightly clayey soils",
+      "lightWater": "Full sun; moderate watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by nitidulid beetles"
+    },
+    "uses": {
+      "edible": "Sweet aromatic fruit pulp eaten fresh or in milkshakes",
+      "medicinal": "Unripe fruit and bark astringent for dysentery; leaves have traditional insecticidal and anti-inflammatory uses",
+      "culturalEconomic": "Valued heritage fruit tree in South Indian gardens"
+    },
+    "wikiQuery": "Annona reticulata"
+  },
+  {
+    "id": "JBAS-BOT-010",
+    "sno": 5,
+    "binomial": "Annona squamosa",
+    "common": "Sugar Apple, Sweetsop, Sitaphal",
+    "vernacular": "சீதாப்பழம் (Seetha Pazham)",
+    "family": "Annonaceae",
+    "genus": "Annona",
+    "habit": "Tree",
+    "symbol": "Star",
+    "color": "Light Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      },
+      {
+        "zone": "Backside Of Botany Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "3–6 meters tall; small semi-deciduous tree or large shrub",
+      "bark": "Greyish-brown, thin, slightly fissured",
+      "leaves": "Simple, alternate, oblong-elliptic (7–15 cm), dull green above, pale beneath, aromatic",
+      "stemRoots": "Irregularly branched woody stem; shallow spreading root system",
+      "flowers": "Greenish-yellow fleshy 3-petaled drooping flowers, solitary or in small clusters",
+      "fruitsSeeds": "Roundish tuberculate (knobby) aggregate fruit (6–10 cm) separating into sweet white segments; shiny dark-brown seeds"
+    },
+    "ecology": {
+      "habitat": "Dry tropical regions, gardens, and rocky plains",
+      "soil": "Well-drained sandy, rocky, or loamy soils",
+      "lightWater": "Full sun; low to moderate water, very drought-tolerant",
+      "tempPollinators": "20°C to 40°C; Pollinated by small beetles"
+    },
+    "uses": {
+      "edible": "Sweet fragrant fruit pulp eaten fresh and in desserts",
+      "medicinal": "Rich in Vitamin C and magnesium; crushed seeds used traditionally as natural bio-pesticide",
+      "culturalEconomic": "Popular commercial fruit crop across Tamil Nadu"
+    },
+    "wikiQuery": "Annona squamosa"
+  },
+  {
+    "id": "JBAS-BOT-011",
+    "sno": 62,
+    "binomial": "Polyalthia longifolia",
+    "common": "Mast Tree, False Ashoka",
+    "vernacular": "நெட்டிலிங்கம் (Nettilingam)",
+    "family": "Annonaceae",
+    "genus": "Polyalthia",
+    "habit": "Tree",
+    "symbol": "Star",
+    "color": "Light Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "0+2"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "10–20 meters tall; tall columnar evergreen tree",
+      "bark": "Dark greyish-brown, smooth to slightly fissured",
+      "leaves": "Simple, alternate, narrow lanceolate (15–25 cm), glossy green with distinctive wavy (undulate) margins",
+      "stemRoots": "Straight upright woody trunk with pendulous branches; deep taproot",
+      "flowers": "Star-like pale greenish-yellow flowers in dense axillary clusters (spring)",
+      "fruitsSeeds": "Clusters of ovoid 1-seeded berries turning dark purple-black; dispersed by bats and birds"
+    },
+    "ecology": {
+      "habitat": "Urban avenues, institutional perimeters, and tropical gardens",
+      "soil": "Deep well-drained loamy or sandy soils",
+      "lightWater": "Full sun; moderate watering when young, drought-hardy later",
+      "tempPollinators": "18°C to 40°C; Pollinated by small beetles and insects"
+    },
+    "uses": {
+      "edible": "Not edible by humans (eaten by fruit bats)",
+      "medicinal": "Bark extracts possess antimicrobial, febrifuge, and hypotensive properties in folk medicine",
+      "culturalEconomic": "Premier avenue tree for noise reduction, dust filtration, and temple/festival leaf decor"
+    },
+    "wikiQuery": "Monoon longifolium"
+  },
+  {
+    "id": "JBAS-BOT-012",
+    "sno": 3,
+    "binomial": "Adenium obesum",
+    "common": "Desert Rose",
+    "vernacular": "பாலைவன ரோஜா",
+    "family": "Apocynaceae",
+    "genus": "Adenium",
+    "habit": "Shrub",
+    "symbol": "Paw",
+    "color": "Light Yellow",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Commerce, Psychology",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1–3 meters tall; slow-growing succulent pachycaul shrub",
+      "bark": "Smooth, silvery-grey to pale brown; swollen water-storing base (caudex)",
+      "leaves": "Simple, spirally arranged at branch tips, obovate (5–10 cm), leathery, glossy green",
+      "stemRoots": "Thick succulent water-storing stems and swollen caudex roots",
+      "flowers": "Showy tubular 5-lobed flowers in pink, red, or white with pale throat; terminal clusters",
+      "fruitsSeeds": "Paired elongated follicles (15–20 cm); cylindrical seeds with silky tufts for wind dispersal"
+    },
+    "ecology": {
+      "habitat": "Arid tropical landscapes, sunny campus beds, and pots",
+      "soil": "Very well-drained sandy or gritty cactus mix",
+      "lightWater": "Full bright sunlight; low water, requires dry intervals",
+      "tempPollinators": "20°C to 42°C; Pollinated by hawk moths and sunbirds"
+    },
+    "uses": {
+      "edible": "Not edible (milky sap is toxic)",
+      "medicinal": "Contains cardiac glycosides; used cautiously in traditional African folk remedies",
+      "culturalEconomic": "High-value ornamental bonsai and landscape succulent"
+    },
+    "wikiQuery": "Adenium obesum"
+  },
+  {
+    "id": "JBAS-BOT-013",
+    "sno": 16,
+    "binomial": "Calotropis gigantea",
+    "common": "Crown Flower, Giant Milkweed",
+    "vernacular": "எருக்கு (Erukku)",
+    "family": "Apocynaceae",
+    "genus": "Calotropis",
+    "habit": "Shrub",
+    "symbol": "Paw",
+    "color": "Indigo",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "2–4 meters tall; stout branching shrub",
+      "bark": "Pale yellowish-grey, corky and furrowed on older stems; milky latex",
+      "leaves": "Simple, opposite, large obovate-oblong (10–20 cm), thick, covered with white powdery wax",
+      "stemRoots": "Soft-wooded lactiferous stems; deep taproot",
+      "flowers": "Waxy lavender or white star-shaped flowers with central crown (corona) in umbellate cymes",
+      "fruitsSeeds": "Large inflated green paired follicles; flat brown seeds with silky white coma (wind-dispersed)"
+    },
+    "ecology": {
+      "habitat": "Dry open plains, roadsides, and sunny wastelands",
+      "soil": "Thrives in dry sandy, alkaline, or poor soils",
+      "lightWater": "Full sun; very low water requirement",
+      "tempPollinators": "20°C to 45°C; Pollinated by carpenter bees; host plant for Plain Tiger butterfly"
+    },
+    "uses": {
+      "edible": "Not edible (latex is toxic)",
+      "medicinal": "Warmed leaves applied for joint pain; latex and roots used in classical Siddha medicine for skin and asthma",
+      "culturalEconomic": "Sacred in Tamil culture (garlands for Lord Ganesha/Shiva); stem fibers used for cordage"
+    },
+    "wikiQuery": "Calotropis gigantea"
+  },
+  {
+    "id": "JBAS-BOT-014",
+    "sno": 22,
+    "binomial": "Catharanthus roseus",
+    "common": "Madagascar Periwinkle, Bright Eyes",
+    "vernacular": "நித்திய கல்யாணி (Nithya Kalyani)",
+    "family": "Apocynaceae",
+    "genus": "Catharanthus",
+    "habit": "Herb",
+    "symbol": "Paw",
+    "color": "Light Blue",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Small Round",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.3–1 meter tall; evergreen perennial herb/subshrub",
+      "bark": "Smooth green or reddish-tinged herbaceous stems",
+      "leaves": "Simple, opposite, glossy oval-oblong (3–8 cm) with pale central midrib, entire margin",
+      "stemRoots": "Branched upright stems; fibrous taproot system",
+      "flowers": "5-petaled salverform flowers in pink, rose, or white with darker center; year-round blooming",
+      "fruitsSeeds": "Paired cylindrical slender follicles (2–4 cm); numerous tiny black seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical gardens, coastal plains, and sunny borders",
+      "soil": "Well-drained sandy or loamy soils",
+      "lightWater": "Full sun to light shade; low to moderate watering",
+      "tempPollinators": "18°C to 40°C; Pollinated by butterflies and moths"
+    },
+    "uses": {
+      "edible": "Not edible (alkaloids are potent)",
+      "medicinal": "Globally vital source of vincristine and vinblastine (chemotherapy drugs); traditional anti-diabetic herb",
+      "culturalEconomic": "Major pharmaceutical crop and ubiquitous year-round ornamental"
+    },
+    "wikiQuery": "Catharanthus roseus"
+  },
+  {
+    "id": "JBAS-BOT-015",
+    "sno": 56,
+    "binomial": "Nerium oleander",
+    "common": "Oleander",
+    "vernacular": "அரளி (Arali)",
+    "family": "Apocynaceae",
+    "genus": "Nerium",
+    "habit": "Shrub",
+    "symbol": "Paw",
+    "color": "Light Brown",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Diamond Jubilee Block",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "2–5 meters tall; dense evergreen multi-stemmed shrub",
+      "bark": "Smooth greyish-brown; exudes clear-to-milky sap",
+      "leaves": "Simple, whorled in 3s, narrow linear-lanceolate (10–20 cm), leathery, dark green with prominent midrib",
+      "stemRoots": "Flexible woody stems; deep drought-hardy root system",
+      "flowers": "Showy 5-petaled or double flowers in pink, red, white, or yellow in terminal cymes",
+      "fruitsSeeds": "Long narrow paired pod-like follicles (10–20 cm); plumed wind-dispersed seeds"
+    },
+    "ecology": {
+      "habitat": "Roadsides, dry riverbeds, and institutional hedges",
+      "soil": "Highly tolerant of poor, saline, sandy, or clayey soils",
+      "lightWater": "Full sun; very drought-tolerant",
+      "tempPollinators": "15°C to 45°C; Pollinated by hawk moths and bees"
+    },
+    "uses": {
+      "edible": "Strictly NOT edible (all parts are highly toxic)",
+      "medicinal": "Contains cardiac glycosides (oleandrin); used only in highly diluted traditional external preparations",
+      "culturalEconomic": "Widely grown for temple garlands and highway/campus green-belt screening"
+    },
+    "wikiQuery": "Nerium oleander"
+  },
+  {
+    "id": "JBAS-BOT-016",
+    "sno": 61,
+    "binomial": "Plumeria acuta",
+    "common": "Frangipani, Temple Tree",
+    "vernacular": "செண்பகப் பாலை (Perungalli)",
+    "family": "Apocynaceae",
+    "genus": "Plumeria",
+    "habit": "Tree",
+    "symbol": "Paw",
+    "color": "Black",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "2"
+      },
+      {
+        "zone": "Basket Ball Ground",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "4–8 meters tall; small spreading deciduous tree",
+      "bark": "Smooth greyish-green, soft-wooded with leaf scars; abundant milky latex",
+      "leaves": "Simple, spirally clustered at branch tips, large obovate-lanceolate (15–30 cm), prominent parallel lateral veins",
+      "stemRoots": "Thick succulent-like forked branches; shallow spreading roots",
+      "flowers": "Intensely fragrant 5-petaled waxy white flowers with bright yellow centers in terminal cymes",
+      "fruitsSeeds": "Paired woody cylindrical follicles (15–20 cm); winged wind-dispersed seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical gardens, temple courtyards, and coastal campuses",
+      "soil": "Well-drained sandy or loamy soils",
+      "lightWater": "Full sun; low to moderate watering",
+      "tempPollinators": "18°C to 40°C; Pollinated by nocturnal sphinx moths"
+    },
+    "uses": {
+      "edible": "Not edible (milky sap is irritating)",
+      "medicinal": "Bark and sap used in folk medicine for skin ulcers, rheumatism, and fevers",
+      "culturalEconomic": "Iconic fragrant ornamental tree associated with temples and meditation gardens"
+    },
+    "wikiQuery": "Plumeria rubra"
+  },
+  {
+    "id": "JBAS-BOT-017",
+    "sno": 73,
+    "binomial": "Tabernaemontana divaricata",
+    "common": "Crepe Jasmine, Pinwheel Flower",
+    "vernacular": "நந்தியாவட்டை (Nandiyavattai)",
+    "family": "Apocynaceae",
+    "genus": "Tabernaemontana",
+    "habit": "Shrub",
+    "symbol": "Paw",
+    "color": "Light Red / Pink",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Backside Of Botany Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1.5–3 meters tall; compact dichotomous evergreen shrub",
+      "bark": "Silvery-grey, smooth; exudes milky white latex",
+      "leaves": "Simple, opposite, glossy dark green elliptic-lanceolate (8–15 cm), wavy margin, acuminate tip",
+      "stemRoots": "Forked woody branches; fibrous spreading roots",
+      "flowers": "Pure white pinwheel-shaped fragrant flowers (single or double), blooming profusely at dusk",
+      "fruitsSeeds": "Paired curved orange-red follicles (rarely set in double cultivars); arillate red seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical home gardens, temples, and shaded campus borders",
+      "soil": "Rich, moist, well-drained loamy soil",
+      "lightWater": "Full sun to partial shade; moderate regular watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by moths and butterflies"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Fresh flower juice traditionally used as soothing eye drops for ophthalmic redness; root chewed for toothache",
+      "culturalEconomic": "Beloved Tamil courtyard shrub for daily puja flowers"
+    },
+    "wikiQuery": "Tabernaemontana divaricata"
+  },
+  {
+    "id": "JBAS-BOT-018",
+    "sno": 29,
+    "binomial": "Dieffenbachia seguine",
+    "common": "Dumb Cane",
+    "vernacular": "ஊமைப் பிரம்பு",
+    "family": "Araceae",
+    "genus": "Dieffenbachia",
+    "habit": "Herb",
+    "symbol": "Walking Man",
+    "color": "Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Diamond Jubilee Block",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.6–1.5 meters tall; stout erect perennial herb",
+      "bark": "Thick green cane-like ringed herbaceous stem",
+      "leaves": "Simple, alternate, large oblong-ovate (20–40 cm), dark green marbled with cream-white variegation",
+      "stemRoots": "Fleshy unbranched cane stem; fibrous adventitious roots",
+      "flowers": "Creamy-green spathe enclosing a cylindrical spadix (typical Araceae inflorescence)",
+      "fruitsSeeds": "Clustered orange-red berries (rarely produced indoors)"
+    },
+    "ecology": {
+      "habitat": "Shaded tropical understories, courtyards, and indoor corridors",
+      "soil": "Moist, humus-rich, well-drained potting or garden loam",
+      "lightWater": "Filtered light to shade; moderate watering",
+      "tempPollinators": "18°C to 32°C; Pollinated by small beetles in the wild"
+    },
+    "uses": {
+      "edible": "Not edible (contains calcium oxalate raphides causing oral irritation)",
+      "medicinal": "Not used internally; studied for antimicrobial phytochemicals",
+      "culturalEconomic": "Popular indoor/courtyard ornamental foliage plant and air purifier"
+    },
+    "wikiQuery": "Dieffenbachia seguine"
+  },
+  {
+    "id": "JBAS-BOT-019",
+    "sno": 50,
+    "binomial": "Monstera deliciosa",
+    "common": "Swiss Cheese Plant, Split-leaf Philodendron",
+    "vernacular": "சுவிஸ் சீஸ் செடி",
+    "family": "Araceae",
+    "genus": "Monstera",
+    "habit": "Climber",
+    "symbol": "Walking Man",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Of Tamil Dept",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "Up to 5–10 meters when climbing supports",
+      "bark": "Thick green herbaceous climbing stem with prominent nodes",
+      "leaves": "Huge heart-shaped glossy green leaves (30–60 cm) with natural perforations (fenestrations) and deep lobes",
+      "stemRoots": "Stout climbing stems with long brown aerial anchoring roots",
+      "flowers": "Creamy-white boat-shaped spathe surrounding a thick spadix",
+      "fruitsSeeds": "Cone-like green scaly syncarp (20 cm) ripening over a year to sweet pineapple-banana flavor"
+    },
+    "ecology": {
+      "habitat": "Humid tropical forests, shaded campus walls, and indoor atriums",
+      "soil": "Rich, well-drained peat/loam mix",
+      "lightWater": "Bright indirect light to partial shade; moderate watering",
+      "tempPollinators": "18°C to 32°C; Pollinated by beetles"
+    },
+    "uses": {
+      "edible": "Only fully ripe fruit is edible (unripe fruit contains oxalic acid)",
+      "medicinal": "Root decoctions used in Mexican folk medicine for arthritis",
+      "culturalEconomic": "Iconic architectural foliage plant for shaded courtyards"
+    },
+    "wikiQuery": "Monstera deliciosa"
+  },
+  {
+    "id": "JBAS-BOT-020",
+    "sno": 10,
+    "binomial": "Balfour aralia (Polyscias balfouriana)",
+    "common": "Balfour Aralia, Dinner Plate Aralia",
+    "vernacular": "பால்கர் அரேலியா",
+    "family": "Araliaceae",
+    "genus": "Polyscias",
+    "habit": "Shrub",
+    "symbol": "Heart",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Book Store",
+        "count": "0+0+1"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Of Tamil Dept",
+        "count": "Present"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1.5–3 meters tall; upright bushy evergreen shrub",
+      "bark": "Greenish-grey, speckled with lenticels, woody at base",
+      "leaves": "Compound (trifoliate), round kidney-shaped glossy green leaflets (5–10 cm) often with creamy-white scalloped margins",
+      "stemRoots": "Slender upright woody stems; fibrous root system",
+      "flowers": "Small inconspicuous greenish-white flowers in terminal umbels (rarely seen in cultivation)",
+      "fruitsSeeds": "Tiny fleshy drupes (rarely produced)"
+    },
+    "ecology": {
+      "habitat": "Shaded campus walkways, tropical hedges, and container gardens",
+      "soil": "Well-drained fertile loamy soil",
+      "lightWater": "Partial shade to bright indirect sun; regular moderate watering",
+      "tempPollinators": "18°C to 34°C; Small insects"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Minor traditional use as an anti-inflammatory poultice",
+      "culturalEconomic": "Widely used ornamental hedge and indoor foliage shrub"
+    },
+    "wikiQuery": "Polyscias scutellaria"
+  },
+  {
+    "id": "JBAS-BOT-021",
+    "sno": 6,
+    "binomial": "Araucaria heterophylla",
+    "common": "Norfolk Island Pine, Star Pine",
+    "vernacular": "கிறிஸ்துமஸ் மரம்",
+    "family": "Araucariaceae",
+    "genus": "Araucaria",
+    "habit": "Tree",
+    "symbol": "Call",
+    "color": "Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Small Round",
+        "count": "Present"
+      },
+      {
+        "zone": "Small Round",
+        "count": "Present"
+      },
+      {
+        "zone": "Big Round",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "15–30 meters tall; symmetrical pyramidal evergreen conifer",
+      "bark": "Greyish-brown, peeling in horizontal papery strips",
+      "leaves": "Small awl-shaped/needle-like soft green leaves (1–1.5 cm) spirally arranged along tiered horizontal branches",
+      "stemRoots": "Straight vertical resinous trunk with whorled tiers; deep taproot",
+      "flowers": "Gymnosperm (no true flowers); produces male pollen cones and woody female seed cones",
+      "fruitsSeeds": "Globose woody cones (10–12 cm) disintegrating at maturity to release winged nuts"
+    },
+    "ecology": {
+      "habitat": "Coastal areas, institutional roundabouts, and formal lawns",
+      "soil": "Well-drained slightly acidic sandy or loamy soil",
+      "lightWater": "Full sun; moderate watering, tolerates salt spray",
+      "tempPollinators": "15°C to 35°C; Wind-pollinated"
+    },
+    "uses": {
+      "edible": "Seeds are edible when roasted (similar to pine nuts)",
+      "medicinal": "Resin has mild antiseptic properties",
+      "culturalEconomic": "Prized symmetrical landscape centerpiece and living Christmas tree"
+    },
+    "wikiQuery": "Araucaria heterophylla"
+  },
+  {
+    "id": "JBAS-BOT-022",
+    "sno": 7,
+    "binomial": "Areca catechu",
+    "common": "Areca Nut Palm, Betel Nut Palm",
+    "vernacular": "பாக்கு மரம் (Pakku Maram)",
+    "family": "Arecaceae",
+    "genus": "Areca",
+    "habit": "Palm",
+    "symbol": "Tick",
+    "color": "Light Brown",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "10–20 meters tall; slender single-stemmed palm",
+      "bark": "Greyish-green, smooth, ringed with distinct annular leaf scars",
+      "leaves": "Large pinnate fronds (1.5–2 m) forming a compact crown; numerous linear-lanceolate leaflets",
+      "stemRoots": "Unbranched slender cylindrical trunk; dense fibrous adventitious root ball",
+      "flowers": "Fragrant creamy-white unisexual flowers in branched panicles below the crownshaft",
+      "fruitsSeeds": "Ovoid orange-yellow fibrous drupe (5 cm) enclosing a hard marbled seed (betel nut)"
+    },
+    "ecology": {
+      "habitat": "Humid tropical regions, plantations, and campus gardens",
+      "soil": "Deep, moist, well-drained lateritic or loamy soil",
+      "lightWater": "Full sun to light shade; requires regular moisture",
+      "tempPollinators": "20°C to 38°C; Wind and insect-pollinated"
+    },
+    "uses": {
+      "edible": "Seed chewed traditionally with betel leaf (note: habitual chewing has health risks)",
+      "medicinal": "Used in traditional Ayurveda/Siddha as a digestive stimulant and vermifuge",
+      "culturalEconomic": "Essential in South Indian weddings and religious ceremonies; high commercial value"
+    },
+    "wikiQuery": "Areca catechu"
+  },
+  {
+    "id": "JBAS-BOT-023",
+    "sno": 20,
+    "binomial": "Caryota urens",
+    "common": "Fishtail Palm, Toddy Palm",
+    "vernacular": "கூந்தல் பனை (Koonthal Panai)",
+    "family": "Arecaceae",
+    "genus": "Caryota",
+    "habit": "Palm",
+    "symbol": "Tick",
+    "color": "Light Blue",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "1"
+      },
+      {
+        "zone": "Basket Ball Ground",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "12–20 meters tall; solitary stately palm",
+      "bark": "Smooth grey trunk with prominent spaced ring scars",
+      "leaves": "Huge bipinnate fronds (3–5 m) with distinctive triangular jagged-edged leaflets resembling fishtails",
+      "stemRoots": "Solitary woody palm stem; extensive fibrous root system",
+      "flowers": "Massive pendulous tassel-like inflorescences (up to 3 m) blooming from top downward (monocarpic)",
+      "fruitsSeeds": "Small round reddish-purple 1-seeded berries (skin contains irritating oxalate crystals)"
+    },
+    "ecology": {
+      "habitat": "Humid tropical forests, avenues, and botanical gardens",
+      "soil": "Rich, moist, well-drained loamy soil",
+      "lightWater": "Full sun to partial shade; moderate to regular watering",
+      "tempPollinators": "20°C to 38°C; Pollinated by bees and flies"
+    },
+    "uses": {
+      "edible": "Inflorescence sap tapped for palm jaggery (kithul treacle) and toddy; pith yields sago",
+      "medicinal": "Fresh sap used as a cooling tonic in traditional medicine",
+      "culturalEconomic": "Striking architectural palm; leaf sheath fibers used for ropes and brushes"
+    },
+    "wikiQuery": "Caryota urens"
+  },
+  {
+    "id": "JBAS-BOT-024",
+    "sno": 24,
+    "binomial": "Cocos nucifera",
+    "common": "Coconut Palm",
+    "vernacular": "தென்னை (Thennai)",
+    "family": "Arecaceae",
+    "genus": "Cocos",
+    "habit": "Palm",
+    "symbol": "Tick",
+    "color": "Light Yellow",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Car Parking",
+        "count": "6"
+      },
+      {
+        "zone": "Bike Shed",
+        "count": "11"
+      },
+      {
+        "zone": "Basket Ball Ground",
+        "count": "1"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "10"
+      },
+      {
+        "zone": "Opposite To Chemistry Department",
+        "count": "1"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Of Tamil Dept",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "15–25 meters tall; tall graceful coastal palm",
+      "bark": "Greyish-brown, ringed with leaf-base scars, slightly curved trunk",
+      "leaves": "Large pinnate fronds (4–6 m) with 200+ narrow sword-shaped leaflets",
+      "stemRoots": "Single unbranched fibrous trunk; dense adventitious root system anchoring against cyclones",
+      "flowers": "Creamy-yellow male and larger female flowers on branched spadices enclosed in a woody spathe",
+      "fruitsSeeds": "Large fibrous drupe (coconut) with hard endocarp, white kernel, and sweet liquid endosperm; water/human dispersed"
+    },
+    "ecology": {
+      "habitat": "Coastal plains, tropical campuses, and groves",
+      "soil": "Sandy, alluvial, or loamy well-drained soils; salt-tolerant",
+      "lightWater": "Full sunlight; moderate to high water",
+      "tempPollinators": "22°C to 40°C; Wind and honeybee-pollinated"
+    },
+    "uses": {
+      "edible": "Tender coconut water, kernel, coconut oil, milk, and palm sugar",
+      "medicinal": "Natural electrolyte hydration; lauric-acid-rich oil for skin, hair, and antimicrobial care",
+      "culturalEconomic": "Known as 'Kalpavriksha' (Tree of Heaven); every part utilized for food, coir, thatch, and rituals"
+    },
+    "wikiQuery": "Cocos nucifera"
+  },
+  {
+    "id": "JBAS-BOT-025",
+    "sno": 31,
+    "binomial": "Dypsis lutescens",
+    "common": "Areca Palm, Golden Cane Palm, Butterfly Palm",
+    "vernacular": "மஞ்சள் பாம்",
+    "family": "Arecaceae",
+    "genus": "Dypsis",
+    "habit": "Palm",
+    "symbol": "Tick",
+    "color": "Light Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Opposite To Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Opposite To Chemistry Department",
+        "count": "2"
+      },
+      {
+        "zone": "Front Of Electronic Science",
+        "count": "Present"
+      },
+      {
+        "zone": "Diamond Jubilee Block",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Of Tamil Dept",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Opposite To Library",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "3–6 meters tall; clustering multi-stemmed ornamental palm",
+      "bark": "Smooth yellowish-green ringed bamboo-like canes",
+      "leaves": "Gracefully arching pinnate fronds (1.5–2 m) with 40–60 narrow yellowish-green leaflets",
+      "stemRoots": "Clustering clumping canes; fibrous root system",
+      "flowers": "Small yellow-white fragrant flowers in branched panicles below the crownshaft",
+      "fruitsSeeds": "Small ovoid fruits turning yellow to purple-black; 1 seed"
+    },
+    "ecology": {
+      "habitat": "Tropical gardens, shaded corridors, and institutional landscapes",
+      "soil": "Fertile, moist, well-drained loamy soil",
+      "lightWater": "Bright filtered light to full sun; regular moderate watering",
+      "tempPollinators": "18°C to 36°C; Bees and small insects"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "None; renowned NASA-listed indoor air-purifying plant removing formaldehyde and xylene",
+      "culturalEconomic": "One of the most popular ornamental palms for campus corridors and courtyards"
+    },
+    "wikiQuery": "Chrysalidocarpus lutescens"
+  },
+  {
+    "id": "JBAS-BOT-026",
+    "sno": 58,
+    "binomial": "Phoenix pusilla",
+    "common": "Ceylon Date Palm, Dwarf Date Palm",
+    "vernacular": "சிற்றீந்து (Chitrinthu)",
+    "family": "Arecaceae",
+    "genus": "Phoenix",
+    "habit": "Palm",
+    "symbol": "Tick",
+    "color": "Black",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Mosque",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "1–3 meters tall; short-stemmed or stemless clustering scrub palm",
+      "bark": "Rough, covered in persistent diamond-shaped leaf bases",
+      "leaves": "Stiff pinnate fronds (1–1.5 m) with sharp spine-tipped bluish-green leaflets",
+      "stemRoots": "Short stout trunk; deep drought-adapted fibrous roots",
+      "flowers": "Dioecious; small creamy-yellow flowers in branched interfoliar panicles",
+      "fruitsSeeds": "Small oblong fleshy drupes (1.5 cm) turning red to shiny black when ripe; 1 grooved seed"
+    },
+    "ecology": {
+      "habitat": "Dry coastal scrublands, open plains, and native biodiversity patches",
+      "soil": "Sandy, gravelly, or poor dry soils",
+      "lightWater": "Full sun; very low water needs",
+      "tempPollinators": "20°C to 42°C; Wind and insect-pollinated"
+    },
+    "uses": {
+      "edible": "Sweet ripe fruits eaten fresh; stem pith yields edible starch",
+      "medicinal": "Fruits are cooling, laxative, and used in folk remedies for respiratory wellness",
+      "culturalEconomic": "Native Coromandel biodiversity species; leaves woven into mats and baskets"
+    },
+    "wikiQuery": "Phoenix pusilla"
+  },
+  {
+    "id": "JBAS-BOT-027",
+    "sno": 18,
+    "binomial": "Cordyline fruticosa",
+    "common": "Ti Plant, Good Luck Plant, Cabbage Palm",
+    "vernacular": "செவ்விரலி (Sevvirali)",
+    "family": "Asparagaceae",
+    "genus": "Cordyline",
+    "habit": "Shrub",
+    "symbol": "Mountain",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Opposite To Department",
+        "count": "0+1"
+      },
+      {
+        "zone": "Book Store",
+        "count": "0+0+22"
+      },
+      {
+        "zone": "Backside Of Botany Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Diamond Jubilee Block",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Of Tamil Dept",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1.5–3 meters tall; upright palm-like woody shrub",
+      "bark": "Slender greyish-brown ringed stems",
+      "leaves": "Simple, spirally arranged, oblong-lanceolate (30–50 cm) in striking burgundy, crimson, pink, or green",
+      "stemRoots": "Slender cane-like stems; thick starchy rhizomatous roots",
+      "flowers": "Small fragrant pinkish-white star-like flowers in large terminal panicles",
+      "fruitsSeeds": "Small red globose berries; glossy black seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical gardens, shaded borders, and campus pathways",
+      "soil": "Moist, fertile, well-drained loamy soil",
+      "lightWater": "Partial shade to bright filtered sun; regular watering",
+      "tempPollinators": "18°C to 35°C; Bees and small insects"
+    },
+    "uses": {
+      "edible": "Starchy rhizomes historically roasted in Polynesian cuisine",
+      "medicinal": "Leaves used in folk medicine for fever, dysentery, and wound dressing",
+      "culturalEconomic": "High-impact colorful foliage plant for institutional borders"
+    },
+    "wikiQuery": "Cordyline fruticosa"
+  },
+  {
+    "id": "JBAS-BOT-028",
+    "sno": 30,
+    "binomial": "Dracaena reflexa",
+    "common": "Song of India",
+    "vernacular": "டிரசீனா",
+    "family": "Asparagaceae",
+    "genus": "Dracaena",
+    "habit": "Shrub",
+    "symbol": "Mountain",
+    "color": "Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Basket Ball Ground",
+        "count": "0+0"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "0+0"
+      },
+      {
+        "zone": "Around Mosque",
+        "count": "0+0"
+      },
+      {
+        "zone": "Diamond Jubilee Block",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Of Tamil Dept",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1.5–4 meters tall; branched evergreen ornamental shrub",
+      "bark": "Smooth pale grey-brown woody stems with leaf scars",
+      "leaves": "Simple, spirally arranged, recurved lance-shaped (10–20 cm), glossy green with bright yellow variegated margins",
+      "stemRoots": "Twisting upright woody branches; fibrous orange-tinged roots",
+      "flowers": "Small fragrant greenish-white flowers in terminal clusters (rare in cultivation)",
+      "fruitsSeeds": "Small orange-red berries"
+    },
+    "ecology": {
+      "habitat": "Tropical courtyards, shaded beds, and indoor planters",
+      "soil": "Well-drained loamy or sandy soil",
+      "lightWater": "Bright indirect light to partial sun; moderate watering",
+      "tempPollinators": "18°C to 35°C; Nocturnal insects"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Effective indoor air bio-filter; traditional folk use in Madagascar for malarial fever",
+      "culturalEconomic": "Premier low-maintenance ornamental shrub for campus landscaping"
+    },
+    "wikiQuery": "Dracaena reflexa"
+  },
+  {
+    "id": "JBAS-BOT-029",
+    "sno": 80,
+    "binomial": "Tridax procumbens",
+    "common": "Coat Buttons, Tridax Daisy",
+    "vernacular": "வெட்டுக்காயப் பூண்டு (Vettukaya Poondu)",
+    "family": "Asteraceae",
+    "genus": "Tridax",
+    "habit": "Herb",
+    "symbol": "Axe",
+    "color": "Blue",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Backside Of Botany Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.15–0.4 meters tall; creeping/procumbent perennial herb",
+      "bark": "Hairy green herbaceous prostrate stems",
+      "leaves": "Simple, opposite, deeply toothed/lobed ovate leaves (3–6 cm), rough and hairy",
+      "stemRoots": "Spreading stems rooting at nodes; slender taproot",
+      "flowers": "Daisy-like heads (1.5 cm) with creamy-white 3-toothed ray florets and bright yellow disk on long stalks",
+      "fruitsSeeds": "Small dark achenes topped with feathery white pappus bristles; wind-dispersed"
+    },
+    "ecology": {
+      "habitat": "Lawns, roadsides, field edges, and sunny campus grounds",
+      "soil": "Thrives in any dry, sandy, or disturbed soil",
+      "lightWater": "Full sun; very drought-tolerant",
+      "tempPollinators": "20°C to 42°C; Pollinated by small butterflies and bees"
+    },
+    "uses": {
+      "edible": "Not typically eaten",
+      "medicinal": "Famed Tamil folk hemostatic; crushed leaf juice applied directly to cuts to stop bleeding and prevent infection",
+      "culturalEconomic": "Important native medicinal weed and urban butterfly nectar source"
+    },
+    "wikiQuery": "Tridax procumbens"
+  },
+  {
+    "id": "JBAS-BOT-030",
+    "sno": 25,
+    "binomial": "Crescentia cujete",
+    "common": "Calabash Tree",
+    "vernacular": "திருவோடு மரம் (Thiruvodu Maram)",
+    "family": "Bignoniaceae",
+    "genus": "Crescentia",
+    "habit": "Tree",
+    "symbol": "Quote",
+    "color": "Purple",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Car Parking",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "6–10 meters tall; wide-spreading small tree",
+      "bark": "Light brown to grey, rough and fissured",
+      "leaves": "Simple, clustered in fascicles along branches, spatulate (5–15 cm), glossy green",
+      "stemRoots": "Long arching woody branches; deep taproot",
+      "flowers": "Bell-shaped greenish-yellow flowers with purple streaks borne directly on trunk/branches (cauliflorous); nocturnal",
+      "fruitsSeeds": "Large hard-shelled globose gourd-like fruit (15–30 cm) filled with soft pulp and flat seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical gardens, parks, and botanical collections",
+      "soil": "Adaptable to sandy, clayey, or loamy well-drained soils",
+      "lightWater": "Full sun; moderate to low water",
+      "tempPollinators": "20°C to 38°C; Pollinated by nectar-feeding bats"
+    },
+    "uses": {
+      "edible": "Pulp is not eaten raw; cooked seeds used occasionally in traditional drinks",
+      "medicinal": "Fruit pulp decoction used in folk medicine for respiratory ailments and bruises",
+      "culturalEconomic": "Hard dried fruit shells carved into traditional begging bowls (Thiruvodu), ladles, and musical maracas"
+    },
+    "wikiQuery": "Crescentia cujete"
+  },
+  {
+    "id": "JBAS-BOT-031",
+    "sno": 47,
+    "binomial": "Millingtonia hortensis",
+    "common": "Indian Cork Tree, Tree Jasmine",
+    "vernacular": "மரமல்லி (Maramalli)",
+    "family": "Bignoniaceae",
+    "genus": "Millingtonia",
+    "habit": "Tree",
+    "symbol": "Quote",
+    "color": "Brown",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "15–25 meters tall; tall slender evergreen/semi-deciduous tree",
+      "bark": "Deeply fissured, thick, spongy corky grey-brown bark",
+      "leaves": "Compound (bi- or tripinnate), ovate-lanceolate leaflets (3–6 cm), dark green",
+      "stemRoots": "Tall straight trunk; deep root system producing root suckers",
+      "flowers": "Long slender tubular pure-white fragrant flowers (7–10 cm) in terminal panicles; blooms at night",
+      "fruitsSeeds": "Long flat linear capsules (30 cm) with thin winged seeds (rarely formed in South India)"
+    },
+    "ecology": {
+      "habitat": "Avenues, parks, and institutional campuses",
+      "soil": "Deep well-drained loamy or sandy soil",
+      "lightWater": "Full sun; moderate watering, drought-tolerant",
+      "tempPollinators": "18°C to 40°C; Pollinated by nocturnal hawk moths"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Flowers contain hispidulin; used in traditional medicine for asthma, sinusitis, and as a cholagogue",
+      "culturalEconomic": "Beloved avenue tree prized for its sweet nocturnal fragrance; corky bark used as cork substitute"
+    },
+    "wikiQuery": "Millingtonia hortensis"
+  },
+  {
+    "id": "JBAS-BOT-032",
+    "sno": 70,
+    "binomial": "Spathodea campanulata",
+    "common": "African Tulip Tree, Fountain Tree",
+    "vernacular": "தீச்சுடர் மரம் (African Tulip)",
+    "family": "Bignoniaceae",
+    "genus": "Spathodea",
+    "habit": "Tree",
+    "symbol": "Quote",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Mosque",
+        "count": "1"
+      },
+      {
+        "zone": "Commerce, Psychology",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "12–20 meters tall; fast-growing broad-canopy tree",
+      "bark": "Pale grey-brown, smooth becoming fissured with age",
+      "leaves": "Compound (imparipinnate), 9–17 large glossy dark-green elliptic leaflets",
+      "stemRoots": "Stout buttressed trunk; wide spreading root system",
+      "flowers": "Large showy cup-shaped orange-scarlet flowers with golden ruffled margins in terminal clusters; buds hold water",
+      "fruitsSeeds": "Upright boat-shaped woody capsules (15–20 cm); hundreds of papery winged wind-dispersed seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical avenues, parks, and large institutional estates",
+      "soil": "Deep, moist, fertile loamy soil",
+      "lightWater": "Full sun; moderate watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by sunbirds, mynas, and bats"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Bark and leaf extracts used in African traditional medicine for ulcers and skin wounds",
+      "culturalEconomic": "Spectacular ornamental shade tree; buds playfully used as natural water squirts"
+    },
+    "wikiQuery": "Spathodea campanulata"
+  },
+  {
+    "id": "JBAS-BOT-033",
+    "sno": 72,
+    "binomial": "Tabebuia rosea",
+    "common": "Pink Poui, Rosy Trumpet Tree",
+    "vernacular": "ரோஸி ட்ரம்பெட் மரம்",
+    "family": "Bignoniaceae",
+    "genus": "Tabebuia",
+    "habit": "Tree",
+    "symbol": "Quote",
+    "color": "Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "12–20 meters tall; deciduous/semi-deciduous avenue tree",
+      "bark": "Greyish-brown, deeply furrowed longitudinally",
+      "leaves": "Compound (palmate) with 5 elliptic-oblong leaflets (10–20 cm), entire margin",
+      "stemRoots": "Straight woody trunk; deep taproot system",
+      "flowers": "Abundant trumpet-shaped rosy-pink to lavender flowers with yellow throats in spring",
+      "fruitsSeeds": "Long slender cylindrical pods (25–35 cm) splitting to release papery winged seeds"
+    },
+    "ecology": {
+      "habitat": "Urban avenues, parks, and college campuses",
+      "soil": "Well-drained loamy or sandy soils",
+      "lightWater": "Full sun; moderate watering, drought-hardy",
+      "tempPollinators": "18°C to 40°C; Pollinated by bees and sunbirds"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Bark decoctions used in Latin American folk medicine for fevers and colds",
+      "culturalEconomic": "Iconic spring-blooming ornamental tree creating pink floral carpets across Chennai"
+    },
+    "wikiQuery": "Tabebuia rosea"
+  },
+  {
+    "id": "JBAS-BOT-034",
+    "sno": 15,
+    "binomial": "Calophyllum inophyllum",
+    "common": "Alexandrian Laurel, Tamanu, Sultan Champa",
+    "vernacular": "புன்னை (Punnai)",
+    "family": "Calophyllaceae",
+    "genus": "Calophyllum",
+    "habit": "Tree",
+    "symbol": "Tap",
+    "color": "Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "1"
+      },
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "8–15 meters tall; slow-growing coastal evergreen tree",
+      "bark": "Dark grey-brown, deeply fissured; exudes yellowish-green resin",
+      "leaves": "Simple, opposite, thick leathery glossy elliptic leaves (10–18 cm) with fine parallel lateral veins",
+      "stemRoots": "Often leaning sturdy trunk; deep salt-tolerant root system",
+      "flowers": "Fragrant white 4-petaled flowers with numerous bright yellow stamens in axillary racemes",
+      "fruitsSeeds": "Globose green drupe (3–4 cm) ripening yellow-brown; single large oil-rich kernel"
+    },
+    "ecology": {
+      "habitat": "Coastal plains, sandy shores, temples, and campus grounds",
+      "soil": "Sandy, coastal, or well-drained loamy soils",
+      "lightWater": "Full sun; moderate water, highly wind- and salt-resistant",
+      "tempPollinators": "20°C to 40°C; Pollinated by honeybees and beetles"
+    },
+    "uses": {
+      "edible": "Not edible (oil is for external use)",
+      "medicinal": "Seeds yield Tamanu (Punnai) oil prized globally for skin regeneration, scars, rheumatism, and antimicrobial care",
+      "culturalEconomic": "Celebrated sacred tree of Sangam coastal (Neythal) poetry; bio-fuel and cosmetic oil source"
+    },
+    "wikiQuery": "Calophyllum inophyllum"
+  },
+  {
+    "id": "JBAS-BOT-035",
+    "sno": 17,
+    "binomial": "Canna indica",
+    "common": "Indian Shot, Canna Lily",
+    "vernacular": "கல்வாழை (Kalvazhai)",
+    "family": "Cannaceae",
+    "genus": "Canna",
+    "habit": "Herb",
+    "symbol": "Binocular",
+    "color": "Light orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "0+0"
+      },
+      {
+        "zone": "Basket Ball Ground",
+        "count": "0+0"
+      },
+      {
+        "zone": "Around Mosque",
+        "count": "0+0"
+      },
+      {
+        "zone": "Backside Of Botany Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1–2 meters tall; erect rhizomatous perennial herb",
+      "bark": "Fleshy green sheathing leaf-stems",
+      "leaves": "Large banana-like oblong-lanceolate leaves (30–50 cm), green or bronze-purple, parallel venation",
+      "stemRoots": "Thick branching starchy underground rhizomes; fibrous roots",
+      "flowers": "Vibrant red, orange, or yellow asymmetric flowers with petal-like staminodes in terminal spikes",
+      "fruitsSeeds": "Warty 3-lobed capsules containing hard, round, shiny black bead-like seeds"
+    },
+    "ecology": {
+      "habitat": "Moist garden beds, pond margins, and campus greywater zones",
+      "soil": "Rich, moist, loamy or clayey soils",
+      "lightWater": "Full sun to partial shade; regular watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by sunbirds and bees"
+    },
+    "uses": {
+      "edible": "Starchy rhizomes are edible when cooked (source of Queensland arrowroot)",
+      "medicinal": "Rhizome decoction used in traditional medicine as a diuretic and demulcent",
+      "culturalEconomic": "Ornamental border plant; hard black seeds used in rosaries and percussion instruments"
+    },
+    "wikiQuery": "Canna indica"
+  },
+  {
+    "id": "JBAS-BOT-036",
+    "sno": 19,
+    "binomial": "Carica papaya",
+    "common": "Papaya, Pawpaw",
+    "vernacular": "பப்பாளி (Pappali)",
+    "family": "Caricaceae",
+    "genus": "Carica",
+    "habit": "Tree",
+    "symbol": "Conical Flask",
+    "color": "Yellow",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "3–8 meters tall; fast-growing soft-wooded unbranched small tree",
+      "bark": "Greyish-green, hollow spongy trunk marked with large leaf scars; milky latex",
+      "leaves": "Large palmately 7-lobed leaves (40–60 cm) on long hollow petioles clustered at the crown",
+      "stemRoots": "Soft fibrous trunk; shallow-to-moderate fleshy root system",
+      "flowers": "Fragrant creamy-white waxy flowers; male in pendulous panicles, female solitary/clustered on trunk",
+      "fruitsSeeds": "Large oblong fleshy berry (15–40 cm) with orange-red sweet pulp and numerous black peppery seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical home gardens, orchards, and campus grounds",
+      "soil": "Rich, well-drained sandy loam (sensitive to waterlogging)",
+      "lightWater": "Full sun; regular moderate watering",
+      "tempPollinators": "20°C to 38°C; Pollinated by hawk moths, bees, and wind"
+    },
+    "uses": {
+      "edible": "Ripe fruit eaten fresh; unripe fruit cooked in curries and salads",
+      "medicinal": "Rich in papain enzyme (aids digestion); leaf extract widely used to support platelet recovery in dengue fever",
+      "culturalEconomic": "High-value nutritional fruit crop and commercial source of papain"
+    },
+    "wikiQuery": "Carica papaya"
+  },
+  {
+    "id": "JBAS-BOT-037",
+    "sno": 75,
+    "binomial": "Terminalia arjuna",
+    "common": "Arjun Tree",
+    "vernacular": "மருத மரம் (Marutha Maram)",
+    "family": "Combretaceae",
+    "genus": "Terminalia",
+    "habit": "Tree",
+    "symbol": "Video",
+    "color": "Light Red / Pink",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "15–25 meters tall; large buttressed evergreen/semi-evergreen tree",
+      "bark": "Smooth, pale pinkish-grey, flaking off in thin flat sheets",
+      "leaves": "Simple, sub-opposite, oblong-elliptic (10–20 cm), leathery with two glands near base of petiole",
+      "stemRoots": "Massive buttressed trunk with drooping branches; deep spreading roots",
+      "flowers": "Small pale yellowish-white fragrant flowers in short axillary spikes or terminal panicles",
+      "fruitsSeeds": "Woody 5-winged ovoid drupe (3–5 cm), fibrous; wind- and water-dispersed"
+    },
+    "ecology": {
+      "habitat": "Riverbanks, avenues, and large institutional campuses",
+      "soil": "Moist alluvial, loamy, or clayey soils",
+      "lightWater": "Full sun; moderate to high moisture",
+      "tempPollinators": "18°C to 42°C; Pollinated by honeybees and small insects"
+    },
+    "uses": {
+      "edible": "Not eaten as food (bark brewed as herbal decoction)",
+      "medicinal": "Premier Ayurvedic/Siddha cardiotonic; bark rich in arjunolic acid and CoQ10 supporting heart health",
+      "culturalEconomic": "Sacred tree of Tamil Marutham landscape; provides timber, tannin, and majestic shade"
+    },
+    "wikiQuery": "Terminalia arjuna"
+  },
+  {
+    "id": "JBAS-BOT-038",
+    "sno": 76,
+    "binomial": "Terminalia catappa",
+    "common": "Indian Almond, Malabar Almond",
+    "vernacular": "நாட்டு பாதாம் (Nattu Badam)",
+    "family": "Combretaceae",
+    "genus": "Terminalia",
+    "habit": "Tree",
+    "symbol": "Video",
+    "color": "Indigo",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Car Parking",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "12–20 meters tall; pagoda-shaped deciduous shade tree",
+      "bark": "Greyish-brown, rough and fissured",
+      "leaves": "Large obovate leathery leaves (15–30 cm) clustered at branch tips, turning brilliant crimson before shedding",
+      "stemRoots": "Whorled horizontal tiered branches; deep spreading roots",
+      "flowers": "Small greenish-white star-like flowers in slender axillary spikes",
+      "fruitsSeeds": "Flattened ovoid-ellipsoid drupe (5–7 cm) turning yellow-red; corky husk enclosing an edible almond-like kernel"
+    },
+    "ecology": {
+      "habitat": "Coastal regions, avenues, parks, and college campuses",
+      "soil": "Adaptable to sandy, saline, or loamy soils",
+      "lightWater": "Full sun; moderate watering, salt- and wind-tolerant",
+      "tempPollinators": "20°C to 40°C; Pollinated by bees and flies"
+    },
+    "uses": {
+      "edible": "Nut kernel inside the hard shell is edible and rich in healthy oils",
+      "medicinal": "Leaves contain tannins and flavonoids; used in folk medicine for liver health and in aquariums for antifungal water conditioning",
+      "culturalEconomic": "Iconic tiered shade tree across Chennai; provides dye, tannin, and edible nuts"
+    },
+    "wikiQuery": "Terminalia catappa"
+  },
+  {
+    "id": "JBAS-BOT-039",
+    "sno": 77,
+    "binomial": "Terminalia elliptica",
+    "common": "Indian Laurel, Asna, Crocodile Bark Tree",
+    "vernacular": "கருமருது (Karumarutha Maram)",
+    "family": "Combretaceae",
+    "genus": "Terminalia",
+    "habit": "Tree",
+    "symbol": "Video",
+    "color": "Light Violet",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "2"
+      }
+    ],
+    "morphology": {
+      "height": "15–30 meters tall; tall deciduous forest timber tree",
+      "bark": "Dark grey-black, deeply cracked into rectangular scales resembling crocodile skin",
+      "leaves": "Simple, sub-opposite, oblong-elliptic (12–25 cm), leathery with 1–2 stalked glands on midrib beneath",
+      "stemRoots": "Tall straight cylindrical trunk capable of storing water; deep taproot",
+      "flowers": "Small dull-yellow flowers in terminal and axillary panicles",
+      "fruitsSeeds": "Large 5-winged woody drupe (4–5 cm) with horizontal striations; wind-dispersed"
+    },
+    "ecology": {
+      "habitat": "Deciduous forests and large institutional arboretums",
+      "soil": "Deep loamy or clayey moist soils",
+      "lightWater": "Full sun; moderate watering",
+      "tempPollinators": "18°C to 42°C; Bees and small insects"
+    },
+    "uses": {
+      "edible": "Trunk stores potable water during dry season in forests",
+      "medicinal": "Bark astringent, cardiotonic, and used in traditional remedies for diarrhea and ulcers",
+      "culturalEconomic": "Valued heavy structural timber and host plant for Tussar silkworms"
+    },
+    "wikiQuery": "Terminalia elliptica"
+  },
+  {
+    "id": "JBAS-BOT-040",
+    "sno": 79,
+    "binomial": "Tradescantia spathacea",
+    "common": "Moses-in-the-Cradle, Oyster Plant, Boat Lily",
+    "vernacular": "தொட்டில் செடி",
+    "family": "Commelinaceae",
+    "genus": "Tradescantia",
+    "habit": "Herb",
+    "symbol": "Announcer",
+    "color": "Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.25–0.45 meters tall; compact rosette perennial herb",
+      "bark": "Short fleshy herbaceous stem",
+      "leaves": "Sword-shaped fleshy leaves (15–30 cm), glossy dark green above and deep purple beneath, parallel venation",
+      "stemRoots": "Clumping basal rosette; fibrous shallow roots",
+      "flowers": "Small 3-petaled white flowers nestled inside boat-shaped purple-green axillary bracts",
+      "fruitsSeeds": "Small 3-valved capsules with tiny grey-brown seeds"
+    },
+    "ecology": {
+      "habitat": "Shaded garden borders, rockeries, and campus walkways",
+      "soil": "Well-drained loamy or sandy soil",
+      "lightWater": "Partial shade to full sun; low to moderate watering",
+      "tempPollinators": "18°C to 36°C; Small bees and flies"
+    },
+    "uses": {
+      "edible": "Not edible (sap can cause mild skin irritation)",
+      "medicinal": "Leaf decoctions used in Caribbean/Asian folk medicine for coughs and colds",
+      "culturalEconomic": "Hardy, colorful low-maintenance groundcover for campus landscaping"
+    },
+    "wikiQuery": "Tradescantia spathacea"
+  },
+  {
+    "id": "JBAS-BOT-041",
+    "sno": 1,
+    "binomial": "Acalypha indica",
+    "common": "Indian Copperleaf, Indian Nettle",
+    "vernacular": "குப்பைமேனி (Kuppaimeni)",
+    "family": "Euphorbiaceae",
+    "genus": "Acalypha",
+    "habit": "Herb",
+    "symbol": "Aeroplane",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Commerce, Psychology",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.3–0.75 meters tall; erect annual/short-lived perennial herb",
+      "bark": "Herbaceous green grooved stem",
+      "leaves": "Simple, alternate, ovate-rhomboid (3–7 cm), serrate margin, 3-nerved at base, long petioles",
+      "stemRoots": "Branched soft stems; slender taproot with fibrous laterals",
+      "flowers": "Inconspicuous greenish flowers in axillary spikes with cup-shaped toothed leaf-like bracts",
+      "fruitsSeeds": "Small 3-lobed hispid capsules; tiny ovoid smooth seeds"
+    },
+    "ecology": {
+      "habitat": "Moist grounds, garden edges, and shaded campus corners",
+      "soil": "Alluvial, sandy loam, or disturbed garden soils",
+      "lightWater": "Sun to semi-shade; minimal moisture needed",
+      "tempPollinators": "20°C to 40°C; Wind and small insects"
+    },
+    "uses": {
+      "edible": "Tender leaves occasionally cooked in traditional monsoon greens",
+      "medicinal": "Pillar of Tamil Siddha medicine; leaf paste with turmeric/salt treats eczema, ringworm, and respiratory phlegm",
+      "culturalEconomic": "Widely harvested medicinal herb; roots famously attract domestic cats"
+    },
+    "wikiQuery": "Acalypha indica"
+  },
+  {
+    "id": "JBAS-BOT-042",
+    "sno": 33,
+    "binomial": "Euphorbia milii",
+    "common": "Crown of Thorns, Christ Plant",
+    "vernacular": "முள் கிரீடம்",
+    "family": "Euphorbiaceae",
+    "genus": "Euphorbia",
+    "habit": "Shrub",
+    "symbol": "Aeroplane",
+    "color": "Blue",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.5–1.5 meters tall; spiny scrambling succulent shrub",
+      "bark": "Greyish-brown woody succulent stems armed with sharp straight spines; milky latex",
+      "leaves": "Simple, obovate-spatulate (3–6 cm), bright green, clustered on young growth",
+      "stemRoots": "Stout spiny water-storing branches; fibrous roots",
+      "flowers": "Tiny central flowers (cyathia) subtended by paired bright crimson, pink, or yellow petal-like bracts; blooms year-round",
+      "fruitsSeeds": "Small 3-lobed explosive capsules (rarely set in cultivation)"
+    },
+    "ecology": {
+      "habitat": "Sunny rockeries, campus borders, and pots",
+      "soil": "Very well-drained sandy or gritty soil",
+      "lightWater": "Full sun; very low water, drought-hardy",
+      "tempPollinators": "18°C to 42°C; Bees and flies"
+    },
+    "uses": {
+      "edible": "Not edible (milky sap is irritating/toxic)",
+      "medicinal": "Studied for molluscicidal properties against schistosomiasis vectors",
+      "culturalEconomic": "Resilient year-round flowering ornamental succulent"
+    },
+    "wikiQuery": "Euphorbia milii"
+  },
+  {
+    "id": "JBAS-BOT-043",
+    "sno": 34,
+    "binomial": "Euphorbia tirucalli",
+    "common": "Pencil Cactus, Indian Tree Spurge, Firestick Plant",
+    "vernacular": "திருகு கள்ளி (Thirugu Kalli)",
+    "family": "Euphorbiaceae",
+    "genus": "Euphorbia",
+    "habit": "Shrub",
+    "symbol": "Aeroplane",
+    "color": "Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Car Parking",
+        "count": "Present"
+      },
+      {
+        "zone": "Bike Shed",
+        "count": "0+0"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "2–5 meters tall; leafless succulent shrub or small tree",
+      "bark": "Smooth green photosynthetic cylindrical stems turning woody brown at base; abundant white latex",
+      "leaves": "Tiny linear leaves (1 cm) present only on newest shoot tips, quickly shed",
+      "stemRoots": "Dense clusters of pencil-thick succulent green twigs; spreading fibrous roots",
+      "flowers": "Tiny inconspicuous yellow cyathia in terminal clusters",
+      "fruitsSeeds": "Small 3-lobed pubescent capsules; ovoid smooth seeds"
+    },
+    "ecology": {
+      "habitat": "Arid plains, living fences, and sunny xeriscape gardens",
+      "soil": "Dry sandy, rocky, or poor well-drained soils",
+      "lightWater": "Full sun; extremely drought-tolerant",
+      "tempPollinators": "18°C to 45°C; Small insects"
+    },
+    "uses": {
+      "edible": "Strictly NOT edible (latex is caustic to eyes and skin)",
+      "medicinal": "Used cautiously in traditional folk remedies for warts and rheumatism",
+      "culturalEconomic": "Researched for hydrocarbon bio-fuel production; architectural xeriscape plant"
+    },
+    "wikiQuery": "Euphorbia tirucalli"
+  },
+  {
+    "id": "JBAS-BOT-044",
+    "sno": 13,
+    "binomial": "Bauhinia variegata",
+    "common": "Mountain Ebony, Orchid Tree, Kachnar",
+    "vernacular": "செம்மந்தாரை (Mandharai)",
+    "family": "Fabaceae",
+    "genus": "Bauhinia",
+    "habit": "Tree",
+    "symbol": "Pine tree",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Basket Ball Ground",
+        "count": "1"
+      },
+      {
+        "zone": "Volleyball Ground",
+        "count": "1"
+      },
+      {
+        "zone": "Front Of Tamil Dept",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "6–12 meters tall; small-to-medium deciduous tree",
+      "bark": "Greyish-brown, vertically cracked",
+      "leaves": "Simple, alternate, distinctive bilobed (camel-foot shaped) leaves (10–15 cm), 9–11 palmately nerved",
+      "stemRoots": "Spreading woody crown; deep taproot system",
+      "flowers": "Large fragrant orchid-like 5-petaled flowers in magenta, pink, or white (spring)",
+      "fruitsSeeds": "Flat, woody, dehiscent brown pods (15–25 cm); 10–15 flat round seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical gardens, avenues, and foothills",
+      "soil": "Well-drained loamy or sandy soil",
+      "lightWater": "Full sun; moderate watering",
+      "tempPollinators": "15°C to 40°C; Pollinated by bees, butterflies, and sunbirds"
+    },
+    "uses": {
+      "edible": "Flower buds cooked as a delicacy in Indian curries and pickles",
+      "medicinal": "Astringent bark (Kachnar) used in Ayurveda for thyroid/glandular swellings and skin disorders",
+      "culturalEconomic": "Ornamental flowering tree; dried leaves stitched into biodegradable dining plates"
+    },
+    "wikiQuery": "Bauhinia variegata"
+  },
+  {
+    "id": "JBAS-BOT-045",
+    "sno": 21,
+    "binomial": "Cassia fistula",
+    "common": "Golden Shower Tree, Indian Laburnum",
+    "vernacular": "கொன்றை (Kondrai)",
+    "family": "Fabaceae",
+    "genus": "Cassia",
+    "habit": "Tree",
+    "symbol": "Pine tree",
+    "color": "Light Purple",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Car Parking",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "10–15 meters tall; medium deciduous ornamental tree",
+      "bark": "Pale grey and smooth when young, dark brown and rough with age",
+      "leaves": "Compound (paripinnate), 4–8 pairs of large ovate glossy green leaflets (7–15 cm)",
+      "stemRoots": "Spreading woody branches; deep taproot",
+      "flowers": "Pendulous cascading racemes (30–60 cm) of bright golden-yellow fragrant flowers (April–June)",
+      "fruitsSeeds": "Long cylindrical dark-brown woody pods (30–60 cm) with sweet black pulp and flat brown seeds"
+    },
+    "ecology": {
+      "habitat": "Deciduous forests, avenues, and institutional campuses",
+      "soil": "Well-drained sandy loam or alluvial soil",
+      "lightWater": "Full sun; drought-tolerant once established",
+      "tempPollinators": "18°C to 42°C; Pollinated by carpenter bees and butterflies"
+    },
+    "uses": {
+      "edible": "Sweet black pod pulp used in small doses as a traditional mild laxative",
+      "medicinal": "Celebrated in Ayurveda and Siddha for skin diseases, constipation, and fever relief",
+      "culturalEconomic": "Iconic tree of Sangam Tamil literature; State flower of Kerala (Vishu)"
+    },
+    "wikiQuery": "Cassia fistula"
+  },
+  {
+    "id": "JBAS-BOT-046",
+    "sno": 27,
+    "binomial": "Dalbergia sissoo",
+    "common": "North Indian Rosewood, Shisham",
+    "vernacular": "சிசு மரம் (Sissoo)",
+    "family": "Fabaceae",
+    "genus": "Dalbergia",
+    "habit": "Tree",
+    "symbol": "Pine tree",
+    "color": "Violet",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "1"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "1"
+      },
+      {
+        "zone": "Opposite To Chemistry Department",
+        "count": "1"
+      },
+      {
+        "zone": "Front Of Electronic Science",
+        "count": "Present"
+      },
+      {
+        "zone": "Diamond Jubilee Block",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "12–25 meters tall; medium-to-large deciduous timber tree",
+      "bark": "Greyish-brown, thick, longitudinally furrowed",
+      "leaves": "Compound (imparipinnate), 3–5 alternate roundish-ovate leaflets with pointed tips, light green",
+      "stemRoots": "Crooked-to-straight woody trunk; deep nitrogen-fixing root system",
+      "flowers": "Small fragrant pale yellowish-white pea-like flowers in axillary panicles",
+      "fruitsSeeds": "Thin, flat, strap-shaped papery brown pods (5–8 cm) with 1–4 seeds; wind-dispersed"
+    },
+    "ecology": {
+      "habitat": "Alluvial plains, avenues, and institutional campuses",
+      "soil": "Adaptable to sandy, gravelly, or loamy soils",
+      "lightWater": "Full sun; moderate watering, drought-hardy",
+      "tempPollinators": "15°C to 45°C; Pollinated by honeybees"
+    },
+    "uses": {
+      "edible": "Not edible (fodder for livestock)",
+      "medicinal": "Leaf juice and bark used in folk medicine for skin ailments and eye inflammation",
+      "culturalEconomic": "Premier furniture timber (Sheesham); fixes atmospheric nitrogen enriching campus soil"
+    },
+    "wikiQuery": "Dalbergia sissoo"
+  },
+  {
+    "id": "JBAS-BOT-047",
+    "sno": 28,
+    "binomial": "Delonix regia",
+    "common": "Gulmohar, Royal Poinciana, Flamboyant",
+    "vernacular": "செம்மயிர்க்கொன்றை (Gulmohar)",
+    "family": "Fabaceae",
+    "genus": "Delonix",
+    "habit": "Tree",
+    "symbol": "Pine tree",
+    "color": "Light Blue",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "10–15 meters tall; broad umbrella-shaped deciduous shade tree",
+      "bark": "Smooth greyish-brown with prominent lenticels",
+      "leaves": "Feathery bipinnate fern-like leaves (30–50 cm) with hundreds of tiny oblong leaflets",
+      "stemRoots": "Wide buttressed trunk; shallow spreading surface roots",
+      "flowers": "Spectacular clusters of large 5-petaled fiery scarlet-orange flowers with one white-spotted petal (summer)",
+      "fruitsSeeds": "Long flat woody dark-brown pods (30–60 cm) rattling in the wind; oblong mottled hard seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical avenues, parks, and college campuses",
+      "soil": "Well-drained sandy or loamy soils",
+      "lightWater": "Full sun; drought-tolerant",
+      "tempPollinators": "18°C to 42°C; Pollinated by bees, sunbirds, and butterflies"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Leaves and flowers have traditional anti-inflammatory and antimicrobial applications",
+      "culturalEconomic": "Iconic summer shade tree of Indian campuses and avenues"
+    },
+    "wikiQuery": "Delonix regia"
+  },
+  {
+    "id": "JBAS-BOT-048",
+    "sno": 32,
+    "binomial": "Enterolobium cyclocarpum",
+    "common": "Elephant Ear Tree, Guanacaste",
+    "vernacular": "யானைக் காது மரம்",
+    "family": "Fabaceae",
+    "genus": "Enterolobium",
+    "habit": "Tree",
+    "symbol": "Pine tree",
+    "color": "Dark Indigo",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "15–30 meters tall; colossal wide-spreading deciduous tree",
+      "bark": "Light grey, smooth to shallowly fissured with horizontal lenticels",
+      "leaves": "Bipinnate feathery leaves with numerous tiny linear-oblong leaflets folding at night",
+      "stemRoots": "Massive trunk with broad spreading crown; deep and wide root system",
+      "flowers": "Small white powder-puff spherical flower heads with long stamens",
+      "fruitsSeeds": "Distinctive dark-brown glossy coiled ear-shaped woody pods (8–12 cm); hard brown seeds"
+    },
+    "ecology": {
+      "habitat": "Large parks, botanical gardens, and open campus grounds",
+      "soil": "Deep, well-drained loamy or sandy soils",
+      "lightWater": "Full sun; moderate watering, drought-tolerant",
+      "tempPollinators": "20°C to 40°C; Pollinated by moths and bees"
+    },
+    "uses": {
+      "edible": "Roasted seeds occasionally eaten in Central America",
+      "medicinal": "Bark and green pods contain saponins used as natural soap and folk cough remedies",
+      "culturalEconomic": "Provides immense shade canopy and fine woodworking timber"
+    },
+    "wikiQuery": "Enterolobium cyclocarpum"
+  },
+  {
+    "id": "JBAS-BOT-049",
+    "sno": 57,
+    "binomial": "Peltophorum pterocarpum",
+    "common": "Copperpod, Yellow Poinciana",
+    "vernacular": "பெருங்கொன்றை (Perunkondrai)",
+    "family": "Fabaceae",
+    "genus": "Peltophorum",
+    "habit": "Tree",
+    "symbol": "Pine tree",
+    "color": "Light Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Car Parking",
+        "count": "9"
+      },
+      {
+        "zone": "Bike Shed",
+        "count": "2+3"
+      },
+      {
+        "zone": "Basket Ball Ground",
+        "count": "4"
+      },
+      {
+        "zone": "Volleyball Ground",
+        "count": "5"
+      },
+      {
+        "zone": "Opposite To Chemistry Department",
+        "count": "3"
+      },
+      {
+        "zone": "Around Mosque",
+        "count": "1"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      },
+      {
+        "zone": "Opposite To Library",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "12–20 meters tall; spreading semi-deciduous avenue tree",
+      "bark": "Smooth grey-brown; young shoots covered in rusty-brown hairs",
+      "leaves": "Large bipinnate fern-like leaves (30–60 cm) with numerous dark-green oblong leaflets",
+      "stemRoots": "Stout trunk with dense rounded crown; deep root system",
+      "flowers": "Fragrant crinkled bright-yellow flowers in upright terminal panicles (March–May & Sept–Nov)",
+      "fruitsSeeds": "Flat, winged, copper-red/rusty-brown indehiscent pods (5–10 cm) persisting on tree; 1–4 seeds"
+    },
+    "ecology": {
+      "habitat": "Urban avenues, coastal cities, and institutional campuses",
+      "soil": "Highly adaptable to sandy, clayey, or coastal soils",
+      "lightWater": "Full sun; very drought-hardy",
+      "tempPollinators": "20°C to 42°C; Pollinated by bees and butterflies"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Astringent bark used in folk medicine for dysentery, toothaches, and skin lotions",
+      "culturalEconomic": "One of Chennai's most resilient avenue shade trees; bark yields yellow-brown batik dye"
+    },
+    "wikiQuery": "Peltophorum pterocarpum"
+  },
+  {
+    "id": "JBAS-BOT-050",
+    "sno": 63,
+    "binomial": "Pongamia pinnata",
+    "common": "Indian Beech Tree, Karanja",
+    "vernacular": "புங்கை (Pungai)",
+    "family": "Fabaceae",
+    "genus": "Pongamia",
+    "habit": "Tree",
+    "symbol": "Pine tree",
+    "color": "Dark Yellow",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Basket Ball Ground",
+        "count": "1"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "2"
+      },
+      {
+        "zone": "Opposite To Chemistry Department",
+        "count": "2"
+      }
+    ],
+    "morphology": {
+      "height": "10–18 meters tall; medium evergreen/semi-deciduous shade tree",
+      "bark": "Smooth greyish-green to brown, slightly fissured",
+      "leaves": "Compound (imparipinnate), 5–7 glossy bright-green ovate leaflets (5–10 cm)",
+      "stemRoots": "Spreading dense canopy; deep nitrogen-fixing taproot system",
+      "flowers": "Fragrant pea-like pinkish-white to lilac flowers in axillary racemes (spring)",
+      "fruitsSeeds": "Thick, woody, flattened elliptic-oblong pods (4–6 cm) with 1–2 oil-rich brown seeds"
+    },
+    "ecology": {
+      "habitat": "Coastal plains, roadsides, riverbanks, and campuses",
+      "soil": "Tolerates saline, alkaline, sandy, and clayey soils",
+      "lightWater": "Full sun; very drought- and flood-tolerant",
+      "tempPollinators": "18°C to 45°C; Pollinated by honeybees"
+    },
+    "uses": {
+      "edible": "Not edible (oil is bitter)",
+      "medicinal": "Pungam oil used in Siddha/Ayurveda for eczema, psoriasis, rheumatism, and antiseptic wound care",
+      "culturalEconomic": "Keystone urban avenue tree; seeds yield lamp oil and biodiesel; nitrogen-fixer"
+    },
+    "wikiQuery": "Pongamia pinnata"
+  },
+  {
+    "id": "JBAS-BOT-051",
+    "sno": 74,
+    "binomial": "Tamarindus indica",
+    "common": "Tamarind Tree",
+    "vernacular": "புளியமரம் (Puliya Maram)",
+    "family": "Fabaceae",
+    "genus": "Tamarindus",
+    "habit": "Tree",
+    "symbol": "Pine tree",
+    "color": "Light Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "15–25 meters tall; long-lived massive evergreen shade tree",
+      "bark": "Dark brownish-grey, rough, deeply fissured into scaly plates",
+      "leaves": "Compound (paripinnate), 10–20 pairs of small oblong leaflets (1–2 cm), folding at night",
+      "stemRoots": "Massive wind-firm trunk; deep extensive taproot",
+      "flowers": "Small pale-yellow flowers with red-orange streaks in drooping racemes",
+      "fruitsSeeds": "Curved cinnamon-brown brittle pods (8–15 cm) containing tart-sweet brown pulp and shiny dark-brown seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical plains, avenues, villages, and campuses",
+      "soil": "Deep loamy, alluvial, or sandy soils",
+      "lightWater": "Full sun; highly drought-tolerant",
+      "tempPollinators": "20°C to 45°C; Pollinated by bees"
+    },
+    "uses": {
+      "edible": "Tangy fruit pulp is a cornerstone of South Indian cuisine (sambar, rasam, chutneys); tender leaves also eaten",
+      "medicinal": "Rich in tartaric acid and antioxidants; digestive, mild laxative, and cooling summer drink",
+      "culturalEconomic": "High culinary and economic value; dense canopy supports rich urban birdlife"
+    },
+    "wikiQuery": "Tamarindus indica"
+  },
+  {
+    "id": "JBAS-BOT-052",
+    "sno": 82,
+    "binomial": "Vitex negundo",
+    "common": "Five-Leaved Chaste Tree, Chinese Chaste Tree",
+    "vernacular": "நொச்சி (Nochi)",
+    "family": "Lamiaceae",
+    "genus": "Vitex",
+    "habit": "Shrub",
+    "symbol": "Palette",
+    "color": "Light Indigo",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "2–5 meters tall; aromatic large shrub or small tree",
+      "bark": "Thin greyish-brown; quadrangular velvety young twigs",
+      "leaves": "Compound (palmate) with 3–5 lanceolate leaflets, dark green above, silvery-white pubescent beneath, aromatic",
+      "stemRoots": "Branched woody stems; spreading fibrous roots",
+      "flowers": "Small bluish-purple/lavender flowers in large terminal panicles",
+      "fruitsSeeds": "Small globose black drupes (4 mm) seated in persistent calyx"
+    },
+    "ecology": {
+      "habitat": "Riverbanks, village hedges, and herbal gardens",
+      "soil": "Adaptable to sandy, loamy, or moist soils",
+      "lightWater": "Full sun; moderate to low water",
+      "tempPollinators": "18°C to 40°C; Pollinated by honeybees and butterflies"
+    },
+    "uses": {
+      "edible": "Not eaten as food (used as herbal decoction)",
+      "medicinal": "Celebrated Tamil Siddha herb; boiled leaf steam inhalation relieves sinusitis, headaches, and joint pain",
+      "culturalEconomic": "Natural mosquito repellent; dried leaves placed in grain stores to deter pests"
+    },
+    "wikiQuery": "Vitex negundo"
+  },
+  {
+    "id": "JBAS-BOT-053",
+    "sno": 44,
+    "binomial": "Lawsonia inermis",
+    "common": "Henna Tree, Mignonette Tree",
+    "vernacular": "மருதாணி (Maruthani)",
+    "family": "Lythraceae",
+    "genus": "Lawsonia",
+    "habit": "Shrub",
+    "symbol": "Moustache",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "2–5 meters tall; much-branched glabrous shrub",
+      "bark": "Greyish-brown; branchlets often spine-tipped",
+      "leaves": "Simple, opposite, small elliptic-lanceolate (2–4 cm), smooth, entire margin",
+      "stemRoots": "Dense woody branching stems; deep taproot",
+      "flowers": "Small intensely fragrant creamy-white or pinkish flowers in large terminal panicles",
+      "fruitsSeeds": "Small globose brown capsules (5 mm) splitting irregularly; numerous tiny pyramidal seeds"
+    },
+    "ecology": {
+      "habitat": "Dry tropical gardens, hedges, and home courtyards",
+      "soil": "Well-drained sandy or loamy soil",
+      "lightWater": "Full sun; drought-tolerant",
+      "tempPollinators": "20°C to 45°C; Pollinated by bees and insects"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Contains lawsone; cooling antibacterial/antifungal paste for palms, soles, hair conditioning, and minor burns",
+      "culturalEconomic": "Deeply woven into Indian festive body art (Mehndi) and natural cosmetics"
+    },
+    "wikiQuery": "Lawsonia inermis"
+  },
+  {
+    "id": "JBAS-BOT-054",
+    "sno": 14,
+    "binomial": "Bombax vulgaris",
+    "common": "Silk Cotton Tree (Bombax ceiba)",
+    "vernacular": "இலவ மரம் (Ilavam Maram)",
+    "family": "Malvaceae",
+    "genus": "Bombax",
+    "habit": "Tree",
+    "symbol": "Music",
+    "color": "Light Red / Pink",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "15–30 meters tall; tall deciduous buttressed tree",
+      "bark": "Pale grey, covered with large conical woody prickles when young",
+      "leaves": "Compound (palmate) with 5–7 lanceolate leaflets (10–20 cm), deciduous before flowering",
+      "stemRoots": "Straight columnar trunk with whorled horizontal branches; deep buttressed roots",
+      "flowers": "Large waxy cup-shaped scarlet-red flowers (10 cm) with numerous stamens on leafless branches (Feb–March)",
+      "fruitsSeeds": "Woody 5-valved oblong capsules (12–15 cm) bursting to release silky white cotton (kapok) and black seeds"
+    },
+    "ecology": {
+      "habitat": "Deciduous forests, avenues, and large campuses",
+      "soil": "Deep alluvial or well-drained loamy soil",
+      "lightWater": "Full sun; moderate watering",
+      "tempPollinators": "18°C to 42°C; Pollinated by birds (crows, mynas, drongos) and bats"
+    },
+    "uses": {
+      "edible": "Young flower calyces occasionally cooked as vegetable",
+      "medicinal": "Gum (Mocharas), roots, and bark used in Ayurveda as cooling tonic and astringent",
+      "culturalEconomic": "Silky seed floss used for stuffing pillows and cushions; vital spring nectar source for urban birds"
+    },
+    "wikiQuery": "Bombax ceiba"
+  },
+  {
+    "id": "JBAS-BOT-055",
+    "sno": 38,
+    "binomial": "Guazuma ulmifolia",
+    "common": "Bastard Cedar, West Indian Elm",
+    "vernacular": "ருத்ராட்ச மரம் / தென் அமெரிக்க எல்ம்",
+    "family": "Malvaceae",
+    "genus": "Guazuma",
+    "habit": "Tree",
+    "symbol": "Music",
+    "color": "Purple",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Opposite To Department",
+        "count": "1"
+      },
+      {
+        "zone": "Around Mosque",
+        "count": "1"
+      },
+      {
+        "zone": "Backside Of Botany Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "8–15 meters tall; fast-growing spreading semi-deciduous tree",
+      "bark": "Greyish-brown, deeply fissured and fibrous",
+      "leaves": "Simple, alternate, ovate-oblong (6–14 cm) with asymmetric base and serrated margins, rough texture",
+      "stemRoots": "Spreading woody crown; deep taproot",
+      "flowers": "Small fragrant yellowish-green flowers in axillary cymes",
+      "fruitsSeeds": "Hard woody black globose-ellipsoid capsules (2–3 cm) covered in blunt tubercles resembling Rudraksha"
+    },
+    "ecology": {
+      "habitat": "Avenues, parks, and institutional perimeters",
+      "soil": "Adaptable to dry, sandy, or clayey soils",
+      "lightWater": "Full sun; drought-tolerant",
+      "tempPollinators": "20°C to 40°C; Pollinated by bees and small insects"
+    },
+    "uses": {
+      "edible": "Sweet mucilaginous pulp around seeds occasionally chewed",
+      "medicinal": "Mucilaginous bark and leaves used in traditional medicine for digestive and skin complaints",
+      "culturalEconomic": "Fast-growing shade tree; foliage used as livestock fodder; fruits used in craft"
+    },
+    "wikiQuery": "Guazuma ulmifolia"
+  },
+  {
+    "id": "JBAS-BOT-056",
+    "sno": 39,
+    "binomial": "Hibiscus rosa-sinensis",
+    "common": "China Rose, Shoeblack Plant",
+    "vernacular": "செம்பருத்தி (Sembaruthi)",
+    "family": "Malvaceae",
+    "genus": "Hibiscus",
+    "habit": "Shrub",
+    "symbol": "Music",
+    "color": "Light Violet",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "1"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "0+2"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Diamond Jubilee Block",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      },
+      {
+        "zone": "Commerce, Psychology",
+        "count": "Present"
+      },
+      {
+        "zone": "Opposite To Library",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1.5–4 meters tall; bushy evergreen flowering shrub",
+      "bark": "Smooth greyish-brown woody stems",
+      "leaves": "Simple, alternate, glossy dark-green ovate leaves (5–10 cm) with serrated upper margins",
+      "stemRoots": "Well-branched woody stems; fibrous spreading roots",
+      "flowers": "Large showy 5-petaled trumpet flowers (red, pink, yellow, white) with long protruding staminal column",
+      "fruitsSeeds": "5-valved capsules (rarely set in cultivated hybrids)"
+    },
+    "ecology": {
+      "habitat": "Tropical gardens, temples, and campus walkways",
+      "soil": "Fertile, moist, well-drained loamy soil",
+      "lightWater": "Full sun; regular moderate watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by sunbirds and butterflies"
+    },
+    "uses": {
+      "edible": "Petals steeped into antioxidant-rich crimson herbal tea (Sembaruthi tea)",
+      "medicinal": "Celebrated in Siddha for cardio wellness, hair conditioning, and natural cooling",
+      "culturalEconomic": "Iconic daily puja flower across Tamil Nadu and premier ornamental shrub"
+    },
+    "wikiQuery": "Hibiscus rosa-sinensis"
+  },
+  {
+    "id": "JBAS-BOT-057",
+    "sno": 48,
+    "binomial": "Melochia nodiflora",
+    "common": "Tropical Melochia",
+    "vernacular": "மெலோக்கியா",
+    "family": "Malvaceae",
+    "genus": "Melochia",
+    "habit": "Herb",
+    "symbol": "Music",
+    "color": "Dark Blue",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.5–1.5 meters tall; slender branching herb/subshrub",
+      "bark": "Greenish-brown thin pubescent stems",
+      "leaves": "Simple, alternate, ovate-lanceolate (3–7 cm) with serrated margins and slender petioles",
+      "stemRoots": "Slender woody-based stems; taproot with lateral roots",
+      "flowers": "Small pink-to-purple 5-petaled flowers clustered tightly in axillary globose heads",
+      "fruitsSeeds": "Small 5-lobed pubescent globose capsules; tiny brown seeds"
+    },
+    "ecology": {
+      "habitat": "Campus understories, garden edges, and open grassy patches",
+      "soil": "Moist to dry loamy or sandy soils",
+      "lightWater": "Full sun to partial shade; low to moderate moisture",
+      "tempPollinators": "20°C to 38°C; Small bees and butterflies"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Contains phenolic antioxidants; minor folk use for mild inflammation",
+      "culturalEconomic": "Contributes to urban understory biodiversity and insect forage"
+    },
+    "wikiQuery": "Melochia nodiflora"
+  },
+  {
+    "id": "JBAS-BOT-058",
+    "sno": 78,
+    "binomial": "Thespesia populnea",
+    "common": "Portia Tree, Indian Tulip Tree",
+    "vernacular": "பூவரசு (Poovarasu)",
+    "family": "Malvaceae",
+    "genus": "Thespesia",
+    "habit": "Tree",
+    "symbol": "Music",
+    "color": "Light Indigo",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Opposite To Department",
+        "count": "1"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Opposite To Library",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "6–12 meters tall; compact evergreen coastal tree",
+      "bark": "Greyish-brown, fissured, fibrous inner bark",
+      "leaves": "Simple, alternate, glossy heart-shaped (cordate) leaves (8–15 cm) with long pointed tips",
+      "stemRoots": "Dense rounded crown; salt-tolerant spreading root system",
+      "flowers": "Bell-shaped hibiscus-like pale yellow flowers with maroon eye, turning pinkish-purple as they age",
+      "fruitsSeeds": "Flattened globose woody capsules (3 cm) turning dark brown; hairy seeds dispersed by water"
+    },
+    "ecology": {
+      "habitat": "Coastal regions, avenues, and campuses across Tamil Nadu",
+      "soil": "Sandy, coastal, saline, or loamy soils",
+      "lightWater": "Full sun; drought- and salt-tolerant",
+      "tempPollinators": "20°C to 42°C; Pollinated by bees and butterflies"
+    },
+    "uses": {
+      "edible": "Young leaves and buds occasionally cooked in folk dishes",
+      "medicinal": "Bark, leaves, and fruit juice used in Siddha for psoriasis, scabies, and antimicrobial wound healing",
+      "culturalEconomic": "Prized dark-red heartwood for musical instruments (thavil, furniture); traditional leaf-whistles"
+    },
+    "wikiQuery": "Thespesia populnea"
+  },
+  {
+    "id": "JBAS-BOT-059",
+    "sno": 81,
+    "binomial": "Urena sinuata",
+    "common": "Buranlet, Caesarweed",
+    "vernacular": "ஒட்டுப்புல் / காட்டு ஆமணக்கு",
+    "family": "Malvaceae",
+    "genus": "Urena",
+    "habit": "Herb",
+    "symbol": "Music",
+    "color": "Dark Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.5–1.5 meters tall; erect woody-based herb/subshrub",
+      "bark": "Fibrous greenish-brown pubescent stems",
+      "leaves": "Simple, alternate, deeply palmately 5-lobed leaves (4–8 cm), velvety-hairy",
+      "stemRoots": "Tough fibrous stems; deep taproot",
+      "flowers": "Small rose-pink hibiscus-like 5-petaled flowers (2 cm), solitary or clustered in leaf axils",
+      "fruitsSeeds": "Small globose burr-like fruits covered in hooked bristles (epizoochory dispersal)"
+    },
+    "ecology": {
+      "habitat": "Open lawns, roadsides, and semi-shaded campus borders",
+      "soil": "Adaptable to sandy, loamy, or disturbed soils",
+      "lightWater": "Full sun to light shade; low to moderate water",
+      "tempPollinators": "20°C to 40°C; Small bees and butterflies"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Mucilaginous roots and leaves used as traditional emollient and for rheumatism",
+      "culturalEconomic": "Stem yields strong jute-like bast fiber"
+    },
+    "wikiQuery": "Urena lobata"
+  },
+  {
+    "id": "JBAS-BOT-060",
+    "sno": 9,
+    "binomial": "Azadirachta indica",
+    "common": "Neem Tree, Margosa",
+    "vernacular": "வேம்பு (Vembu)",
+    "family": "Meliaceae",
+    "genus": "Azadirachta",
+    "habit": "Tree",
+    "symbol": "Hammer",
+    "color": "Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Basket Ball Ground",
+        "count": "2"
+      },
+      {
+        "zone": "Volleyball Ground",
+        "count": "2"
+      },
+      {
+        "zone": "Opposite To Chemistry Department",
+        "count": "1"
+      },
+      {
+        "zone": "Around Mosque",
+        "count": "2"
+      },
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      },
+      {
+        "zone": "Backside Of Botany Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Of Tamil Dept",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "15–20 meters tall; broad spreading evergreen/semi-deciduous tree",
+      "bark": "Hard, dark grey-brown, deeply fissured longitudinally",
+      "leaves": "Compound (imparipinnate), alternate, falcate-lanceolate leaflets with serrated margins, bitter taste",
+      "stemRoots": "Stout woody trunk; deep robust taproot with extensive lateral network",
+      "flowers": "Small white fragrant star-like flowers in drooping axillary panicles (March–May)",
+      "fruitsSeeds": "Smooth olive-like oval drupe turning yellow-green when ripe; 1 oil-rich seed"
+    },
+    "ecology": {
+      "habitat": "Dry tropical plains, avenues, villages, and institutional campuses",
+      "soil": "Thrives in all soil types including nutrient-poor stony and clayey soils",
+      "lightWater": "Full sun; highly drought-resilient with low water needs",
+      "tempPollinators": "20°C to 45°C; Pollinated by honeybees and flies"
+    },
+    "uses": {
+      "edible": "Dried flowers used in festive South Indian dishes (Veppam Poo Rasam, Ugadi Pachadi)",
+      "medicinal": "Universal natural antiseptic rich in azadirachtin; antibacterial, antifungal, dental hygiene (twigs)",
+      "culturalEconomic": "Keystone sacred tree of Tamil Nadu; commercial source of neem oil, organic pesticide, and timber"
+    },
+    "wikiQuery": "Azadirachta indica"
+  },
+  {
+    "id": "JBAS-BOT-061",
+    "sno": 8,
+    "binomial": "Artocarpus heterophyllus",
+    "common": "Jackfruit Tree",
+    "vernacular": "பலா மரம் (Pala Maram)",
+    "family": "Moraceae",
+    "genus": "Artocarpus",
+    "habit": "Tree",
+    "symbol": "Eye",
+    "color": "Dark Brown",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "3"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Of Electronic Science",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "10–20 meters tall; large evergreen canopy tree",
+      "bark": "Dark greyish-brown, rough; exudes sticky white milky latex",
+      "leaves": "Simple, alternate, thick leathery glossy dark-green elliptic-obovate leaves (10–20 cm)",
+      "stemRoots": "Stout woody trunk; deep taproot system",
+      "flowers": "Cauliflorous; tiny unisexual flowers in dense cylindrical spikes directly on trunk and main branches",
+      "fruitsSeeds": "World's largest tree-borne multiple fruit (up to 35 kg) with spiky green rind, sweet golden bulbs, and starchy seeds"
+    },
+    "ecology": {
+      "habitat": "Humid tropical gardens, orchards, and campuses",
+      "soil": "Deep, rich, well-drained alluvial or loamy soil",
+      "lightWater": "Full sun; moderate to regular watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by gall midges, beetles, and wind"
+    },
+    "uses": {
+      "edible": "Ripe sweet bulbs eaten fresh; unripe fruit cooked as meat-substitute curry; seeds boiled/roasted",
+      "medicinal": "Rich in potassium, Vitamin C, and dietary fiber; root extracts used in folk medicine for skin and asthma",
+      "culturalEconomic": "One of the revered Tamil Mukkani (Three Fruits); golden heartwood prized for Veena and Mridangam"
+    },
+    "wikiQuery": "Artocarpus heterophyllus"
+  },
+  {
+    "id": "JBAS-BOT-062",
+    "sno": 35,
+    "binomial": "Ficus benjamina",
+    "common": "Weeping Fig, Benjamin Fig",
+    "vernacular": "பெஞ்சமின் அரசு",
+    "family": "Moraceae",
+    "genus": "Ficus",
+    "habit": "Tree",
+    "symbol": "Eye",
+    "color": "Black",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "0+0"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "0+3"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "10–20 meters tall; graceful evergreen tree with drooping branchlets",
+      "bark": "Smooth pale grey; aerial roots occasionally descending from branches",
+      "leaves": "Simple, alternate, glossy dark-green ovate-elliptic leaves (5–10 cm) with pointed drip-tips",
+      "stemRoots": "Dense weeping canopy; wide-spreading fibrous and aerial root system",
+      "flowers": "Minute unisexual flowers enclosed inside paired axillary figs (syconia)",
+      "fruitsSeeds": "Small round figs (1 cm) ripening orange-red to purple-black; dispersed by birds and bats"
+    },
+    "ecology": {
+      "habitat": "Tropical avenues, campuses, and indoor atriums",
+      "soil": "Well-drained loamy or sandy soil",
+      "lightWater": "Full sun to bright shade; moderate watering",
+      "tempPollinators": "18°C to 40°C; Pollinated by specialized fig wasps"
+    },
+    "uses": {
+      "edible": "Not eaten by humans (important food for urban birds)",
+      "medicinal": "Latex and leaf extracts studied for antimicrobial and anti-inflammatory properties",
+      "culturalEconomic": "Premier urban air-filtering shade tree and ornamental bonsai/topiary"
+    },
+    "wikiQuery": "Ficus benjamina"
+  },
+  {
+    "id": "JBAS-BOT-063",
+    "sno": 36,
+    "binomial": "Ficus religiosa",
+    "common": "Sacred Fig, Peepal Tree, Bodhi Tree",
+    "vernacular": "அரச மரம் (Arasa Maram)",
+    "family": "Moraceae",
+    "genus": "Ficus",
+    "habit": "Tree",
+    "symbol": "Eye",
+    "color": "Light Indigo",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "15–30 meters tall; monumental semi-deciduous sacred tree",
+      "bark": "Smooth pale greyish-brown, peeling in irregular rounded flakes",
+      "leaves": "Simple, alternate, heart-shaped (cordate) glossy leaves with long slender drip-tips (2–5 cm) that flutter in mild breezes",
+      "stemRoots": "Fluted buttressed trunk; extensive spreading roots capable of growing in masonry crevices",
+      "flowers": "Minute unisexual flowers enclosed inside paired sessile axillary figs (syconia)",
+      "fruitsSeeds": "Small paired globose figs (1–1.5 cm) ripening dark purple; bird-dispersed"
+    },
+    "ecology": {
+      "habitat": "Plains, temple courtyards, avenues, and campuses",
+      "soil": "Highly adaptable to almost any soil",
+      "lightWater": "Full sun; very drought-hardy once established",
+      "tempPollinators": "15°C to 45°C; Pollinated by specialized fig wasp (Blastophaga quadraticeps)"
+    },
+    "uses": {
+      "edible": "Ripe figs consumed by birds and bats",
+      "medicinal": "Astringent bark used in Ayurveda/Siddha for ulcers, skin conditions, and respiratory wellness",
+      "culturalEconomic": "Deeply sacred across India; keystone ecological provider supporting dozens of bird and insect species"
+    },
+    "wikiQuery": "Ficus religiosa"
+  },
+  {
+    "id": "JBAS-BOT-064",
+    "sno": 37,
+    "binomial": "Ficus tinctoria",
+    "common": "Dye Fig, Humped Fig",
+    "vernacular": "கல்லத்தி (Kallathi)",
+    "family": "Moraceae",
+    "genus": "Ficus",
+    "habit": "Tree",
+    "symbol": "Eye",
+    "color": "Purple",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Mosque",
+        "count": "0+0"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "5–12 meters tall; small spreading tree or hemi-epiphyte",
+      "bark": "Smooth greyish-brown; milky latex",
+      "leaves": "Simple, alternate, asymmetric elliptic-ovate (8–15 cm), leathery and slightly rough",
+      "stemRoots": "Often starts as an epiphyte on walls or other trees; clasping aerial roots",
+      "flowers": "Minute unisexual flowers enclosed inside small axillary figs (syconia)",
+      "fruitsSeeds": "Small globose figs (1 cm) ripening golden-yellow to orange-red; bird-dispersed"
+    },
+    "ecology": {
+      "habitat": "Rocky outcrops, old walls, and campus groves",
+      "soil": "Adaptable to rocky, sandy, or loamy substrates",
+      "lightWater": "Full sun to partial shade; drought-tolerant",
+      "tempPollinators": "20°C to 40°C; Pollinated by specialized fig wasps"
+    },
+    "uses": {
+      "edible": "Ripe figs are edible and eaten by birds",
+      "medicinal": "Bark and latex used in traditional folk remedies for wounds and fractures",
+      "culturalEconomic": "Fruits historically yielded natural red-orange dye; vital urban bird food"
+    },
+    "wikiQuery": "Ficus tinctoria"
+  },
+  {
+    "id": "JBAS-BOT-065",
+    "sno": 52,
+    "binomial": "Moringa oleifera",
+    "common": "Drumstick Tree, Miracle Tree",
+    "vernacular": "முருங்கை (Murungai)",
+    "family": "Moringaceae",
+    "genus": "Moringa",
+    "habit": "Tree",
+    "symbol": "Question Mark",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Basket Ball Ground",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "5–10 meters tall; fast-growing soft-wooded small tree",
+      "bark": "Whitish-grey, thick, corky",
+      "leaves": "Compound (tripinnate), feathery with numerous small oval light-green leaflets (1–2 cm)",
+      "stemRoots": "Soft brittle branches; thick tuberous taproot",
+      "flowers": "Fragrant creamy-white 5-petaled asymmetric flowers in drooping panicles",
+      "fruitsSeeds": "Long pendulous 3-angled ribbed green pods (30–50 cm, drumsticks); 3-winged round seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical home gardens, farms, and campuses",
+      "soil": "Well-drained sandy or loamy soils",
+      "lightWater": "Full sun; very drought-tolerant",
+      "tempPollinators": "20°C to 42°C; Pollinated by carpenter bees and honeybees"
+    },
+    "uses": {
+      "edible": "Pods, leaves, and flowers are nutritional staples in South Indian sambar, poriyal, and soups",
+      "medicinal": "Superfood packed with Vitamins A, C, iron, and calcium; crushed seed powder clarifies turbid water",
+      "culturalEconomic": "High nutritional and agricultural importance across Tamil Nadu"
+    },
+    "wikiQuery": "Moringa oleifera"
+  },
+  {
+    "id": "JBAS-BOT-066",
+    "sno": 55,
+    "binomial": "Musa paradisiaca",
+    "common": "Banana, Plantain",
+    "vernacular": "வாழை (Vazhai)",
+    "family": "Musaceae",
+    "genus": "Musa",
+    "habit": "Herb",
+    "symbol": "Flag",
+    "color": "Dark Yellow",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "2"
+      },
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "2–5 meters tall; giant perennial treelike herb",
+      "bark": "Succulent green pseudostem formed by tightly overlapping leaf sheaths",
+      "leaves": "Huge oblong-elliptic leaves (1.5–3 m) with thick central midrib and parallel lateral veins, easily torn by wind",
+      "stemRoots": "Underground corm (rhizome) producing suckers; shallow fibrous roots",
+      "flowers": "Large pendulous maroon-bracted inflorescence (vazhaipoo) bearing tubular cream flowers",
+      "fruitsSeeds": "Curved seedless fleshy berries (bananas) in tiered hands/bunches"
+    },
+    "ecology": {
+      "habitat": "Humid tropical gardens, plantations, and moist campus corners",
+      "soil": "Deep, rich, moist, well-drained loamy soil",
+      "lightWater": "Full sun; high water and nutrient requirement",
+      "tempPollinators": "20°C to 38°C; Parthenocarpic (cultivated varieties set fruit without pollination)"
+    },
+    "uses": {
+      "edible": "Fruit, flower (vazhaipoo), and inner stem (vazhaithandu) are all culinary staples",
+      "medicinal": "Rich in potassium; inner stem juice renowned in Tamil medicine for kidney stones; leaves cool burns",
+      "culturalEconomic": "Leaves used as eco-friendly dining plates; auspicious symbol at Tamil weddings and festivals"
+    },
+    "wikiQuery": "Musa × paradisiaca"
+  },
+  {
+    "id": "JBAS-BOT-067",
+    "sno": 64,
+    "binomial": "Psidium guajava",
+    "common": "Guava Tree",
+    "vernacular": "கொய்யா மரம் (Koyya Maram)",
+    "family": "Myrtaceae",
+    "genus": "Psidium",
+    "habit": "Tree",
+    "symbol": "Rocket",
+    "color": "Light Red / Pink",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "1"
+      },
+      {
+        "zone": "Basket Ball Ground",
+        "count": "0+0"
+      },
+      {
+        "zone": "Volleyball Ground",
+        "count": "1"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "2"
+      },
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "4–8 meters tall; small spreading evergreen fruit tree",
+      "bark": "Smooth, coppery-brown, flaking off in thin strips revealing greenish inner bark",
+      "leaves": "Simple, opposite, elliptic-oblong (7–15 cm), leathery with prominent impressed veins, aromatic when crushed",
+      "stemRoots": "Crooked woody branches; shallow spreading root system",
+      "flowers": "Fragrant white 4–5 petaled flowers with a dense tuft of white stamens, axillary",
+      "fruitsSeeds": "Globose-to-pear-shaped berry (5–10 cm) with white or pink sweet pulp and numerous hard small seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical home gardens, orchards, and campuses",
+      "soil": "Adaptable to sandy, loamy, or clayey well-drained soils",
+      "lightWater": "Full sun; moderate watering",
+      "tempPollinators": "18°C to 40°C; Pollinated by honeybees"
+    },
+    "uses": {
+      "edible": "Ripe fruits eaten fresh, in juices, jams, and jellies",
+      "medicinal": "Extremely rich in Vitamin C; tender leaf decoction used for toothaches, gum hygiene, and diarrhea",
+      "culturalEconomic": "Popular backyard and commercial fruit tree"
+    },
+    "wikiQuery": "Psidium guajava"
+  },
+  {
+    "id": "JBAS-BOT-068",
+    "sno": 71,
+    "binomial": "Syzygium cumini",
+    "common": "Black Plum, Jamun, Java Plum",
+    "vernacular": "நாவல் மரம் (Naval Maram)",
+    "family": "Myrtaceae",
+    "genus": "Syzygium",
+    "habit": "Tree",
+    "symbol": "Rocket",
+    "color": "Purple",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Opposite To Chemistry Department",
+        "count": "0+1"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      },
+      {
+        "zone": "Opposite To Library",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "12–25 meters tall; large dense evergreen shade tree",
+      "bark": "Pale grey-brown, smooth above, rough and fissured at base",
+      "leaves": "Simple, opposite, glossy leathery elliptic-oblong (8–15 cm) with fine closely-spaced parallel veins, aromatic",
+      "stemRoots": "Massive woody trunk with dense rounded crown; deep taproot",
+      "flowers": "Small fragrant greenish-white flowers with numerous stamens in branched panicles (March–May)",
+      "fruitsSeeds": "Oblong glossy dark-purple/black fleshy berries (2–3 cm) with sweet-astringent pulp and 1 large seed"
+    },
+    "ecology": {
+      "habitat": "Avenues, riverbanks, parks, and college campuses",
+      "soil": "Deep loamy or alluvial soils; tolerates seasonal waterlogging",
+      "lightWater": "Full sun; moderate watering, drought-hardy when mature",
+      "tempPollinators": "18°C to 42°C; Pollinated by honeybees and flies"
+    },
+    "uses": {
+      "edible": "Dark purple berries eaten fresh with a pinch of salt; used in squashes and vinegars",
+      "medicinal": "Powdered seeds (Naval Kottai) celebrated in Ayurveda and Siddha for glycemic/diabetes management",
+      "culturalEconomic": "Valued shade tree, medicinal fruit crop, and durable timber"
+    },
+    "wikiQuery": "Syzygium cumini"
+  },
+  {
+    "id": "JBAS-BOT-069",
+    "sno": 41,
+    "binomial": "Jasminum auriculatum",
+    "common": "Juhi Jasmine, Needle-flower Jasmine",
+    "vernacular": "முல்லை (Mullai)",
+    "family": "Oleaceae",
+    "genus": "Jasminum",
+    "habit": "Climber",
+    "symbol": "Film",
+    "color": "Light Brown",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "2–5 meters; scandent/climbing woody shrub",
+      "bark": "Slender brownish-grey woody stems; pubescent young shoots",
+      "leaves": "Trifoliate (central leaflet ovate 2–4 cm, two tiny ear-like lateral leaflets)",
+      "stemRoots": "Twining/scrambling woody stems; fibrous root system",
+      "flowers": "Intensely fragrant star-shaped pure-white 7-lobed flowers in many-flowered cymes",
+      "fruitsSeeds": "Small globose black berries (5 mm)"
+    },
+    "ecology": {
+      "habitat": "Tropical gardens, trellises, and scrub forests",
+      "soil": "Well-drained loamy or red soil",
+      "lightWater": "Full sun; moderate watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by moths and butterflies"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Leaves chewed for mouth ulcers; essential oil used in aromatherapy for stress relief",
+      "culturalEconomic": "Celebrated flower of Sangam Tamil Mullai landscape; commercially grown for garlands and perfume"
+    },
+    "wikiQuery": "Jasminum auriculatum"
+  },
+  {
+    "id": "JBAS-BOT-070",
+    "sno": 42,
+    "binomial": "Jasminum sambac",
+    "common": "Arabian Jasmine",
+    "vernacular": "மல்லிகை (Malligai)",
+    "family": "Oleaceae",
+    "genus": "Jasminum",
+    "habit": "Shrub",
+    "symbol": "Film",
+    "color": "Light Violet",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1–2.5 meters tall; bushy or slightly scrambling evergreen shrub",
+      "bark": "Light brown woody stems; green pubescent twigs",
+      "leaves": "Simple, opposite (or in whorls of 3), glossy ovate-elliptic (4–8 cm), entire margin",
+      "stemRoots": "Compact branching woody stems; fibrous roots",
+      "flowers": "Highly fragrant waxy pure-white single or double flowers opening at dusk",
+      "fruitsSeeds": "Paired globose purple-black berries (rarely set)"
+    },
+    "ecology": {
+      "habitat": "Home gardens, temples, and campus flower beds",
+      "soil": "Fertile, well-drained red or loamy soil",
+      "lightWater": "Full sun; regular moderate watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by nocturnal moths"
+    },
+    "uses": {
+      "edible": "Flowers used to scent jasmine green tea",
+      "medicinal": "Aromatherapy antidepressant; flower poultice used traditionally for cooling and skin care",
+      "culturalEconomic": "Iconic cultural flower of Tamil Nadu (Madurai Malli); huge floriculture and perfumery value"
+    },
+    "wikiQuery": "Jasminum sambac"
+  },
+  {
+    "id": "PA-001",
+    "sno": 59,
+    "binomial": "Phyllanthus acidus",
+    "common": "Otaheite Gooseberry, Star Gooseberry, Malay Gooseberry",
+    "vernacular": "அரை நெல்லிக்காய் (Arai Nellikai)",
+    "family": "Phyllanthaceae",
+    "genus": "Phyllanthus",
+    "habit": "Tree",
+    "symbol": "Cake",
+    "color": "Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Opposite To Department",
+        "count": "1"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "Typically 2–9 meters tall (small to medium-sized tree)",
+      "bark": "Light gray to brown; smooth to slightly rough; becomes fissured with age",
+      "leaves": "Compound (pinnate), alternate, oblong to ovate leaflets (2–7 cm long), entire margin, thin and papery, pinnate venation",
+      "stemRoots": "Woody stem branching in tiers, relatively smooth; taproot system with fibrous lateral roots",
+      "flowers": "Pale pink to red or greenish, small, radial symmetry, entomophilous; axillary or cauliflorous racemes along leafless branches",
+      "fruitsSeeds": "Fleshy drupe (1–2 cm diameter) with 6–8 prominent ribs, pale yellow to translucent white when ripe; 4–6 wedge-shaped ridged seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical and subtropical regions; gardens, villages, and forest edges",
+      "soil": "Well-drained sandy loam to clayey soils",
+      "lightWater": "Full sun to partial shade; moderate water (tolerates dry conditions once established)",
+      "tempPollinators": "20°C to 35°C; Primary pollinators: Bees, flies, and small insects"
+    },
+    "uses": {
+      "edible": "Fruits used in pickles, jams, and preserves (very sour when raw)",
+      "medicinal": "Traditionally used for treating digestive issues, liver problems, and fevers; leaves and roots used in folk remedies",
+      "culturalEconomic": "Used in traditional dishes across India and Southeast Asia; sold in local markets for culinary preserves"
+    },
+    "wikiQuery": "Phyllanthus acidus"
+  },
+  {
+    "id": "JBAS-BOT-072",
+    "sno": 65,
+    "binomial": "Rivina humilis",
+    "common": "Bloodberry, Pigeonberry, Rouge Plant",
+    "vernacular": "பவளக்கொடி செடி",
+    "family": "Phytolaccaceae",
+    "genus": "Rivina",
+    "habit": "Herb",
+    "symbol": "@",
+    "color": "Light Red / Pink",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Opposite To Chemistry Department",
+        "count": "0+0"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "0.4–1 meter tall; slender shade-loving perennial herb/subshrub",
+      "bark": "Smooth green-to-reddish herbaceous stems",
+      "leaves": "Simple, alternate, ovate-lanceolate (5–10 cm), thin, slightly wavy margin",
+      "stemRoots": "Delicate branched stems; fibrous taproot",
+      "flowers": "Tiny 4-petaled white-to-pale-pink flowers in slender erect axillary racemes",
+      "fruitsSeeds": "Glossy bright scarlet-red pea-sized berries (4 mm) hanging in attractive clusters; bird-dispersed"
+    },
+    "ecology": {
+      "habitat": "Shaded campus tree understories, borders, and moist woodlands",
+      "soil": "Moist, humus-rich, well-drained loamy soil",
+      "lightWater": "Partial to full shade; moderate watering",
+      "tempPollinators": "18°C to 35°C; Small bees and flies"
+    },
+    "uses": {
+      "edible": "Not edible by humans (mildly toxic; eaten by birds)",
+      "medicinal": "Berries yield natural red pigment (betalains); minor folk use for wound poultices",
+      "culturalEconomic": "Charming shade-garden ornamental; historically used as natural rouge dye"
+    },
+    "wikiQuery": "Rivina humilis"
+  },
+  {
+    "id": "JBAS-BOT-073",
+    "sno": 60,
+    "binomial": "Piper betle",
+    "common": "Betel Vine",
+    "vernacular": "வெற்றிலை (Vetrillai)",
+    "family": "Piperaceae",
+    "genus": "Piper",
+    "habit": "Climber",
+    "symbol": "Ring",
+    "color": "Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "Climbs 3–6 meters on supports or shade trees",
+      "bark": "Greenish, swollen-noded climbing stems",
+      "leaves": "Simple, alternate, glossy heart-shaped (cordate) leaves (10–18 cm) with 5–7 prominent curved nerves, pungent aroma",
+      "stemRoots": "Climbing woody-herbaceous vine with adventitious clinging roots at nodes",
+      "flowers": "Minute unisexual flowers in dense cylindrical pendulous spikes (catkins)",
+      "fruitsSeeds": "Small fleshy drupes coalescing into a spike (rarely seen in cultivation)"
+    },
+    "ecology": {
+      "habitat": "Humid shaded gardens, trellises, and betel farms",
+      "soil": "Fertile, moist, well-drained loamy soil",
+      "lightWater": "Filtered shade; regular moisture and humidity",
+      "tempPollinators": "20°C to 35°C; Small insects"
+    },
+    "uses": {
+      "edible": "Aromatic leaves chewed after meals as a traditional digestive (paan/thamboola)",
+      "medicinal": "Rich in eugenol and chavicol; carminative, antimicrobial, and used in Siddha for coughs and colds",
+      "culturalEconomic": "Indispensable auspicious leaf in all Tamil weddings, rituals, and hospitality"
+    },
+    "wikiQuery": "Piper betle"
+  },
+  {
+    "id": "JBAS-BOT-074",
+    "sno": 11,
+    "binomial": "Bambusa vulgaris",
+    "common": "Common Bamboo, Golden Bamboo",
+    "vernacular": "மூங்கில் (Moongil)",
+    "family": "Poaceae",
+    "genus": "Bambusa",
+    "habit": "Tree",
+    "symbol": "WiFi",
+    "color": "Light Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Car Parking",
+        "count": "4"
+      },
+      {
+        "zone": "Bike Shed",
+        "count": "2"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "10–18 meters tall; giant clumping perennial woody grass",
+      "bark": "Smooth, glossy green or golden-yellow hollow culms with prominent ringed nodes",
+      "leaves": "Narrow lance-shaped green blades (15–25 cm) with parallel venation",
+      "stemRoots": "Dense clump-forming pachymorph rhizomes; extensive fibrous soil-binding roots",
+      "flowers": "Rarely flowers (gregarious flowering cycles decades apart); grass-like spikelets",
+      "fruitsSeeds": "Caryopsis grain (very rarely produced)"
+    },
+    "ecology": {
+      "habitat": "Campus perimeters, riverbanks, and tropical groves",
+      "soil": "Moist, fertile, well-drained loamy or alluvial soils",
+      "lightWater": "Full sun; moderate to regular watering",
+      "tempPollinators": "18°C to 40°C; Wind-pollinated"
+    },
+    "uses": {
+      "edible": "Young tender bamboo shoots are edible when boiled",
+      "medicinal": "Leaf decoctions used in traditional medicine for fever and cooling",
+      "culturalEconomic": "Exceptional carbon sequestration; structural poles, handicrafts, and living noise barrier"
+    },
+    "wikiQuery": "Bambusa vulgaris"
+  },
+  {
+    "id": "JBAS-BOT-075",
+    "sno": 66,
+    "binomial": "Rosa indica",
+    "common": "Indian Rose, Paneer Rose",
+    "vernacular": "பன்னீர் ரோஜா (Panneer Roja)",
+    "family": "Rosaceae",
+    "genus": "Rosa",
+    "habit": "Shrub",
+    "symbol": "Flower",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1–2 meters tall; prickly evergreen flowering shrub",
+      "bark": "Green-to-brown woody stems armed with curved prickles",
+      "leaves": "Compound (imparipinnate), 3–5 ovate leaflets with finely serrated margins",
+      "stemRoots": "Branched thorny canes; fibrous woody roots",
+      "flowers": "Intensely fragrant soft-pink multi-petaled roses blooming year-round",
+      "fruitsSeeds": "Fleshy red-orange rose hips containing hard achenes"
+    },
+    "ecology": {
+      "habitat": "Sunny gardens, flower beds, and institutional lawns",
+      "soil": "Rich, well-drained loamy soil",
+      "lightWater": "Full sun; regular moderate watering",
+      "tempPollinators": "15°C to 35°C; Pollinated by bees and beetles"
+    },
+    "uses": {
+      "edible": "Petals used to make Gulkand (rose petal preserve), rosewater, and desserts",
+      "medicinal": "Cooling, antioxidant-rich; rosewater soothes eyes and skin inflammation",
+      "culturalEconomic": "High floriculture value for garlands, perfumery, and culinary rosewater"
+    },
+    "wikiQuery": "Rosa chinensis"
+  },
+  {
+    "id": "JBAS-BOT-076",
+    "sno": 40,
+    "binomial": "Ixora coccinea",
+    "common": "Jungle Geranium, Flame of the Woods",
+    "vernacular": "இட்லிப்பூ / வெட்சி (Vetchi)",
+    "family": "Rubiaceae",
+    "genus": "Ixora",
+    "habit": "Shrub",
+    "symbol": "Book",
+    "color": "Red",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Bike Shed",
+        "count": "0+0"
+      },
+      {
+        "zone": "Opposite To Department",
+        "count": "1"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Of Electronic Science",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      },
+      {
+        "zone": "Small Round",
+        "count": "Present"
+      },
+      {
+        "zone": "Library In",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "1–2.5 meters tall; dense evergreen ornamental shrub",
+      "bark": "Smooth greyish-brown woody stems",
+      "leaves": "Simple, opposite, leathery glossy elliptic-oblong leaves (5–10 cm), sessile",
+      "stemRoots": "Compact bushy branching; fibrous root system",
+      "flowers": "Dense rounded umbel-like clusters of bright scarlet-red tubular 4-lobed florets; year-round blooming",
+      "fruitsSeeds": "Small globose fleshy berries turning dark purple-black; 2 seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical hedges, temple gardens, and campus walkways",
+      "soil": "Slightly acidic, well-drained fertile loamy soil",
+      "lightWater": "Full sun to light shade; moderate watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by butterflies and moths"
+    },
+    "uses": {
+      "edible": "Sweet nectar sipped from flower base; ripe berries edible",
+      "medicinal": "Flowers and roots astringent; used in Ayurveda/Siddha for dysentery, ulcers, and skin care",
+      "culturalEconomic": "Famed Vetchi flower of classical Sangam Tamil poetry; premier landscaping hedge"
+    },
+    "wikiQuery": "Ixora coccinea"
+  },
+  {
+    "id": "JBAS-BOT-077",
+    "sno": 51,
+    "binomial": "Morinda citrifolia",
+    "common": "Noni, Indian Mulberry, Great Morinda",
+    "vernacular": "நோனி / நுணா (Nuna)",
+    "family": "Rubiaceae",
+    "genus": "Morinda",
+    "habit": "Tree",
+    "symbol": "Book",
+    "color": "Light Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Basket Ball Ground",
+        "count": "1"
+      },
+      {
+        "zone": "Volleyball Ground",
+        "count": "1"
+      },
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      },
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      },
+      {
+        "zone": "Library Around",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "3–8 meters tall; small evergreen tree or large shrub",
+      "bark": "Pale greyish-brown, shallowly fissured; 4-angled young twigs",
+      "leaves": "Simple, opposite, large glossy dark-green elliptic leaves (15–30 cm) with prominent veins",
+      "stemRoots": "Sturdy woody branches; deep salt-tolerant taproot",
+      "flowers": "Small white tubular 5-lobed flowers emerging sequentially from a fleshy globose head",
+      "fruitsSeeds": "Distinctive bumpy ovoid multiple fruit (5–10 cm) turning translucent yellowish-white with pungent aroma; buoyant seeds"
+    },
+    "ecology": {
+      "habitat": "Coastal regions, tropical gardens, and campuses",
+      "soil": "Adaptable to sandy, volcanic, saline, or loamy soils",
+      "lightWater": "Full sun to light shade; drought-tolerant",
+      "tempPollinators": "20°C to 40°C; Pollinated by bees, ants, and flies"
+    },
+    "uses": {
+      "edible": "Fruit processed into health juice (pungent when ripe)",
+      "medicinal": "Contains scopoletin and proxeronine; traditional immune tonic and joint-pain poultice",
+      "culturalEconomic": "Root bark yields traditional red/yellow textile dye; commercial wellness fruit"
+    },
+    "wikiQuery": "Morinda citrifolia"
+  },
+  {
+    "id": "JBAS-BOT-078",
+    "sno": 23,
+    "binomial": "Citrus limon",
+    "common": "Lemon Tree",
+    "vernacular": "எலுமிச்சை (Elumichai)",
+    "family": "Rutaceae",
+    "genus": "Citrus",
+    "habit": "Shrub",
+    "symbol": "Wrong",
+    "color": "Light Yellow",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Around Computer Science Department",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "2–5 meters tall; thorny evergreen small tree or spreading shrub",
+      "bark": "Smooth greyish-brown; green thorny twigs",
+      "leaves": "Simple (unifoliolate), alternate, glossy elliptic-ovate (6–10 cm), finely toothed, citrus-scented",
+      "stemRoots": "Spreading thorny branches; shallow-to-moderate fibrous roots",
+      "flowers": "Fragrant white 5-petaled flowers tinged with purple outside, axillary",
+      "fruitsSeeds": "Oval bright-yellow hesperidium berry (5–8 cm) with aromatic oil-rich rind and acidic juicy pulp"
+    },
+    "ecology": {
+      "habitat": "Tropical home gardens, orchards, and campuses",
+      "soil": "Well-drained loamy or sandy soil",
+      "lightWater": "Full sun; regular moderate watering",
+      "tempPollinators": "18°C to 40°C; Pollinated by honeybees"
+    },
+    "uses": {
+      "edible": "Juice and zest indispensable in beverages, pickles, and culinary seasoning",
+      "medicinal": "Packed with Vitamin C and citric acid; digestive, antioxidant, and immunity booster",
+      "culturalEconomic": "Auspicious fruit in Tamil rituals and high-demand kitchen staple"
+    },
+    "wikiQuery": "Lemon"
+  },
+  {
+    "id": "JBAS-BOT-079",
+    "sno": 53,
+    "binomial": "Murraya koenigii",
+    "common": "Curry Leaf Tree",
+    "vernacular": "கறிவேப்பிலை (Kariveppilai)",
+    "family": "Rutaceae",
+    "genus": "Murraya",
+    "habit": "Shrub",
+    "symbol": "Wrong",
+    "color": "Light Indigo",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Library In",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "2–5 meters tall; aromatic deciduous/semi-evergreen shrub or small tree",
+      "bark": "Dark greyish-brown with pale speckles",
+      "leaves": "Compound (imparipinnate), 11–21 small glossy asymmetric lanceolate leaflets, intensely aromatic",
+      "stemRoots": "Slender woody stems; spreading root system producing suckers",
+      "flowers": "Small fragrant white 5-petaled flowers in terminal corymbs (spring)",
+      "fruitsSeeds": "Small glossy ovoid berries turning shiny black when ripe; 1 green seed (seed is not eaten)"
+    },
+    "ecology": {
+      "habitat": "Home gardens, tropical forests, and campuses",
+      "soil": "Well-drained fertile loamy or red soil",
+      "lightWater": "Full sun to light shade; moderate watering",
+      "tempPollinators": "18°C to 40°C; Pollinated by bees; host plant for Common Mormon butterfly"
+    },
+    "uses": {
+      "edible": "Aromatic leaves are an essential tempering spice in South Indian cuisine",
+      "medicinal": "Rich in carbazole alkaloids (mahanimbine); supports digestion, eyesight, and hair vitality",
+      "culturalEconomic": "Everyday culinary staple across every South Indian household"
+    },
+    "wikiQuery": "Curry tree"
+  },
+  {
+    "id": "JBAS-BOT-080",
+    "sno": 54,
+    "binomial": "Murraya paniculata",
+    "common": "Orange Jasmine, Kamini",
+    "vernacular": "மர மல்லிகை / காமினி",
+    "family": "Rutaceae",
+    "genus": "Murraya",
+    "habit": "Shrub",
+    "symbol": "Wrong",
+    "color": "Green",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Opposite To Department",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "2–4 meters tall; dense glossy evergreen shrub or small tree",
+      "bark": "Pale greyish-white, smooth to slightly fissured",
+      "leaves": "Compound (imparipinnate), 3–7 small glossy dark-green elliptic leaflets, citrus-scented",
+      "stemRoots": "Compact branching crown; fibrous roots",
+      "flowers": "Intensely fragrant pure-white 5-petaled bell-like flowers smelling of orange blossoms (blooms in flushes)",
+      "fruitsSeeds": "Small oblong fleshy berries ripening bright orange-red; 1–2 seeds"
+    },
+    "ecology": {
+      "habitat": "Tropical hedges, formal gardens, and campuses",
+      "soil": "Well-drained loamy soil",
+      "lightWater": "Full sun to partial shade; moderate watering",
+      "tempPollinators": "18°C to 38°C; Pollinated by bees and moths"
+    },
+    "uses": {
+      "edible": "Not edible",
+      "medicinal": "Leaves used in traditional folk medicine for toothaches and minor pain relief",
+      "culturalEconomic": "Premier fragrant ornamental hedge and bonsai species"
+    },
+    "wikiQuery": "Murraya paniculata"
+  },
+  {
+    "id": "JBAS-BOT-081",
+    "sno": 45,
+    "binomial": "Madhuca longifolia",
+    "common": "Mahua Tree, Indian Butter Tree",
+    "vernacular": "இலுப்பை (Iluppai)",
+    "family": "Sapotaceae",
+    "genus": "Madhuca",
+    "habit": "Tree",
+    "symbol": "Volleyball",
+    "color": "Light Red / Pink",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Car Parking",
+        "count": "2"
+      },
+      {
+        "zone": "Book Store",
+        "count": "2"
+      },
+      {
+        "zone": "Opposite To Chemistry Department",
+        "count": "1"
+      },
+      {
+        "zone": "Ncc Ground",
+        "count": "Present"
+      },
+      {
+        "zone": "Front Building",
+        "count": "Present"
+      }
+    ],
+    "morphology": {
+      "height": "12–20 meters tall; large spreading deciduous native tree",
+      "bark": "Dark greyish-brown, thick, vertically cracked; milky latex",
+      "leaves": "Simple, clustered at branch ends, leathery elliptic-oblong (10–20 cm), coppery-red when young",
+      "stemRoots": "Stout woody trunk with rounded crown; deep taproot",
+      "flowers": "Fleshy, sweet, cream-colored bell-shaped flowers in dense clusters at branch tips (Feb–April)",
+      "fruitsSeeds": "Fleshy ovoid green berries (3–5 cm) containing 1–4 shiny brown oil-rich seeds"
+    },
+    "ecology": {
+      "habitat": "Dry deciduous forests, sacred groves, and institutional campuses",
+      "soil": "Adaptable to sandy, rocky, or loamy soils",
+      "lightWater": "Full sun; drought-hardy",
+      "tempPollinators": "18°C to 45°C; Pollinated by bats, birds, and bees"
+    },
+    "uses": {
+      "edible": "Sweet fleshy flowers eaten dried or cooked in traditional tribal cuisines",
+      "medicinal": "Bark, flowers, and seed oil used in Siddha/Ayurveda for rheumatism, skin care, and vitality",
+      "culturalEconomic": "Seeds yield Iluppai oil traditionally used for temple lamps and soaps; vital native heritage tree"
+    },
+    "wikiQuery": "Madhuca longifolia"
+  },
+  {
+    "id": "JBAS-BOT-082",
+    "sno": 49,
+    "binomial": "Mimusops elengi",
+    "common": "Spanish Cherry, Bullet Wood, Medlar",
+    "vernacular": "மகிழமரம் (Magizham Maram)",
+    "family": "Sapotaceae",
+    "genus": "Mimusops",
+    "habit": "Tree",
+    "symbol": "Volleyball",
+    "color": "Orange",
+    "image": "",
+    "mapUrl": "",
+    "locations": [
+      {
+        "zone": "Opposite To Department",
+        "count": "1"
+      }
+    ],
+    "morphology": {
+      "height": "10–16 meters tall; dense rounded evergreen shade tree",
+      "bark": "Dark greyish-brown, deeply fissured",
+      "leaves": "Simple, alternate, glossy dark-green elliptic-oblong (6–12 cm) with wavy margins",
+      "stemRoots": "Dense symmetrical crown; deep taproot",
+      "flowers": "Small star-shaped creamy-white intensely fragrant flowers (retain fragrance even when dried)",
+      "fruitsSeeds": "Ovoid fleshy berries (2.5 cm) ripening bright orange-red; 1 shiny brown flattened seed"
+    },
+    "ecology": {
+      "habitat": "Temples, avenues, parks, and college campuses",
+      "soil": "Deep, well-drained loamy or sandy soil",
+      "lightWater": "Full sun; moderate watering, drought-tolerant",
+      "tempPollinators": "18°C to 40°C; Pollinated by bees and moths"
+    },
+    "uses": {
+      "edible": "Ripe orange fruits are sweet-astringent and edible",
+      "medicinal": "Bark and twigs celebrated in Siddha/Ayurveda for strengthening gums and teeth (dental powder)",
+      "culturalEconomic": "Sacred temple tree of Tamil Nadu; fragrant flowers strung into garlands and potpourri"
+    },
+    "wikiQuery": "Mimusops elengi"
+  }
+];
+
+    let currentHabit = 'all';
+    let currentFamily = 'all';
+    let currentZone = 'all';
+    let searchQuery = '';
+    let activeModalPlantId = null;
+
+    // High-Resolution Image Cache (localStorage + runtime map)
+    const IMG_CACHE_KEY = 'jbas_flora_hd_images_v2';
+    let resolvedImages = {};
+    try {
+      const saved = localStorage.getItem(IMG_CACHE_KEY);
+      if (saved) resolvedImages = JSON.parse(saved);
+    } catch (e) {
+      resolvedImages = {};
+    }
+
+    function saveImageCache() {
+      try {
+        localStorage.setItem(IMG_CACHE_KEY, JSON.stringify(resolvedImages));
+      } catch (e) {}
+    }
+
+    function getFallbackPlaceholder(binomial) {
+      return 'https://placehold.co/600x400/143728/e1ede6?text=' + encodeURIComponent(binomial);
+    }
+
+    function getPlantImageUrl(plant) {
+      if (plant.image && plant.image.trim() !== '') return plant.image.trim();
+      if (resolvedImages[plant.id]) return resolvedImages[plant.id];
+      return '';
+    }
+
+    // Updates card & modal image elements smoothly when a high-res photo resolves
+    function applyImageToDOM(plantId, url) {
+      const cardImg = document.querySelector(`img[data-plant-img="${plantId}"]`);
+      if (cardImg && url) {
+        cardImg.src = url;
+        cardImg.classList.remove('opacity-0');
+        cardImg.parentElement?.classList.remove('img-shimmer');
+      }
+      if (activeModalPlantId === plantId && url) {
+        const modalImg = document.getElementById('modalImage');
+        if (modalImg) modalImg.src = url;
+      }
+    }
+
+    // Automatic High-Resolution Botanical Photo Fetcher (Wikimedia Commons + iNaturalist fallback)
+    async function hydrateHighQualityImages() {
+      const pending = CAMPUS_PLANTS.filter(p => (!p.image || p.image.trim() === '') && !resolvedImages[p.id]);
+      if (pending.length === 0) return;
+
+      // Batch into groups of 45 titles for fast Wikimedia API queries (2 requests total for all 82 plants)
+      const batchSize = 45;
+      const missingAfterWiki = [];
+
+      for (let i = 0; i < pending.length; i += batchSize) {
+        const batch = pending.slice(i, i + batchSize);
+        const titlesParam = batch.map(p => p.wikiQuery || p.binomial).join('|');
+        const apiUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titlesParam)}&prop=pageimages&format=json&pithumbsize=900&redirects=1&origin=*`;
+
+        try {
+          const res = await fetch(apiUrl);
+          const data = await res.json();
+          const query = data.query || {};
+          const pages = query.pages || {};
+
+          // Build lookup maps for normalized & redirected titles
+          const normMap = {};
+          (query.normalized || []).forEach(n => { normMap[n.from] = n.to; });
+          const redirMap = {};
+          (query.redirects || []).forEach(r => { redirMap[r.from] = r.to; });
+
+          const titleToImg = {};
+          Object.values(pages).forEach(page => {
+            if (page.thumbnail && page.thumbnail.source) {
+              titleToImg[page.title] = page.thumbnail.source;
+            }
+          });
+
+          batch.forEach(plant => {
+            let t = plant.wikiQuery || plant.binomial;
+            if (normMap[t]) t = normMap[t];
+            if (redirMap[t]) t = redirMap[t];
+            const imgUrl = titleToImg[t];
+            if (imgUrl) {
+              resolvedImages[plant.id] = imgUrl;
+              applyImageToDOM(plant.id, imgUrl);
+            } else {
+              missingAfterWiki.push(plant);
+            }
+          });
+          saveImageCache();
+        } catch (err) {
+          batch.forEach(p => missingAfterWiki.push(p));
+        }
+      }
+
+      // Fallback to iNaturalist verified botanical taxonomy API for any remaining species
+      for (const plant of missingAfterWiki) {
+        try {
+          const q = encodeURIComponent(plant.wikiQuery || plant.binomial);
+          const res = await fetch(`https://api.inaturalist.org/v1/taxa?q=${q}&per_page=1`);
+          const data = await res.json();
+          const taxon = data.results && data.results[0];
+          if (taxon && taxon.default_photo && taxon.default_photo.medium_url) {
+            const hdUrl = taxon.default_photo.medium_url.replace('/medium.', '/large.');
+            resolvedImages[plant.id] = hdUrl;
+            applyImageToDOM(plant.id, hdUrl);
+            saveImageCache();
+          } else {
+            applyImageToDOM(plant.id, getFallbackPlaceholder(plant.binomial));
+          }
+        } catch (e) {
+          applyImageToDOM(plant.id, getFallbackPlaceholder(plant.binomial));
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      populateDropdowns();
+      renderPlants();
+      hydrateHighQualityImages();
+
+      // QR Code Deep-Linking (e.g. ?id=PA-001 or ?id=JBAS-BOT-060)
+      const urlParams = new URLSearchParams(window.location.search);
+      const plantId = urlParams.get('id');
+      if (plantId) {
+        const found = CAMPUS_PLANTS.find(p => p.id.toLowerCase() === plantId.toLowerCase());
+        if (found) openModal(found.id);
+      }
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+        renderPlants();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        renderPlants();
+      });
+
+      document.querySelectorAll('.filter-habit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-habit').forEach(b => {
+            b.classList.remove('bg-botanical-700', 'text-white', 'shadow-sm');
+            b.classList.add('bg-stone-100', 'text-stone-700');
+          });
+          btn.classList.remove('bg-stone-100', 'text-stone-700');
+          btn.classList.add('bg-botanical-700', 'text-white', 'shadow-sm');
+          currentHabit = btn.getAttribute('data-filter');
+          renderPlants();
+        });
+      });
+
+      document.getElementById('familySelect').addEventListener('change', (e) => {
+        currentFamily = e.target.value;
+        renderPlants();
+      });
+
+      document.getElementById('zoneSelect').addEventListener('change', (e) => {
+        currentZone = e.target.value;
+        renderPlants();
+      });
+    });
+
+    function populateDropdowns() {
+      const families = [...new Set(CAMPUS_PLANTS.map(p => p.family))].sort();
+      const famSelect = document.getElementById('familySelect');
+      families.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = f;
+        opt.textContent = f;
+        famSelect.appendChild(opt);
+      });
+      const statFam = document.getElementById('statFamilies');
+      if (statFam) statFam.innerText = families.length;
+
+      const zonesSet = new Set();
+      CAMPUS_PLANTS.forEach(p => {
+        p.locations.forEach(l => zonesSet.add(l.zone));
+      });
+      const sortedZones = [...zonesSet].sort();
+      const zoneSelect = document.getElementById('zoneSelect');
+      sortedZones.forEach(z => {
+        const opt = document.createElement('option');
+        opt.value = z;
+        opt.textContent = z;
+        zoneSelect.appendChild(opt);
+      });
+      const statLoc = document.getElementById('statLocations');
+      if (statLoc) statLoc.innerText = sortedZones.length;
+    }
+
+    function renderPlants() {
+      const grid = document.getElementById('plantGrid');
+      const empty = document.getElementById('emptyState');
+
+      const filtered = CAMPUS_PLANTS.filter(plant => {
+        if (currentHabit !== 'all' && plant.habit.toLowerCase() !== currentHabit.toLowerCase()) {
+          return false;
+        }
+        if (currentFamily !== 'all' && plant.family !== currentFamily) {
+          return false;
+        }
+        if (currentZone !== 'all') {
+          const hasZone = plant.locations.some(l => l.zone === currentZone);
+          if (!hasZone) return false;
+        }
+        if (searchQuery) {
+          const hay = `${plant.binomial} ${plant.common} ${plant.vernacular} ${plant.family} ${plant.id}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      const countEl = document.getElementById('recordCount');
+      if (countEl) countEl.innerText = filtered.length;
+      const statEl = document.getElementById('statSpecies');
+      if (statEl) statEl.innerText = CAMPUS_PLANTS.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(plant => {
+        const locBadge = plant.locations.length > 0 
+          ? `${plant.locations[0].zone}${plant.locations[0].count && plant.locations[0].count !== 'Present' ? ' (' + plant.locations[0].count + ')' : ''}`
+          : 'Campus Grounds';
+        const locMore = plant.locations.length > 1 ? ` +${plant.locations.length - 1} more` : '';
+        const imgUrl = getPlantImageUrl(plant);
+        const shimmerClass = imgUrl ? '' : 'img-shimmer';
+        const imgOpacity = imgUrl ? 'opacity-100' : 'opacity-0';
+
+        return `
+          <div 
+            onclick="openModal('${plant.id}')"
+            class="plant-card rounded-xl overflow-hidden cursor-pointer flex flex-col justify-between group"
+          >
+            <div class="h-44 w-full overflow-hidden bg-stone-100 relative ${shimmerClass}">
+              <img 
+                data-plant-img="${plant.id}"
+                src="${imgUrl || getFallbackPlaceholder(plant.binomial)}" 
+                alt="${plant.binomial}" 
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${getFallbackPlaceholder(plant.binomial)}';this.classList.remove('opacity-0');"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${imgOpacity}"
+              >
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded text-[10px] font-semibold bg-white/90 text-botanical-800 border border-emerald-100 uppercase shadow-sm">${plant.family}</span>
+              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded text-[10px] font-semibold bg-botanical-900/80 text-amber-200">${plant.habit}</span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-mono font-bold text-stone-400 block mb-1">${plant.id}</span>
+                <h3 class="font-serif italic font-bold text-base text-stone-900 group-hover:text-botanical-700 transition leading-snug">
+                  ${plant.binomial}
+                </h3>
+                <p class="text-xs font-semibold text-stone-700 mt-0.5 truncate">
+                  ${plant.common}
+                </p>
+                <p class="text-xs text-stone-500 font-medium truncate">
+                  ${plant.vernacular || ''}
+                </p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+                <span class="inline-flex items-center gap-1 text-[11px] text-stone-600 font-medium truncate max-w-[170px]">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                  <span class="truncate">${locBadge}${locMore}</span>
+                </span>
+                <span class="text-[11px] font-bold text-botanical-700 group-hover:translate-x-0.5 transition flex items-center">
+                  View &rarr;
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openModal(plantId) {
+      const plant = CAMPUS_PLANTS.find(p => p.id === plantId);
+      if (!plant) return;
+      activeModalPlantId = plantId;
+
+      document.getElementById('modalAccession').textContent = plant.id;
+      document.getElementById('modalFamilyBadge').textContent = plant.family;
+      document.getElementById('modalBinomial').textContent = plant.binomial;
+      document.getElementById('modalCommonAndTamil').textContent = `${plant.common} • ${plant.vernacular || ''}`;
+      document.getElementById('modalHabit').textContent = plant.habit;
+      document.getElementById('modalGenus').textContent = plant.genus || plant.binomial.split(' ')[0];
+      document.getElementById('modalSymbol').textContent = `${plant.symbol} (${plant.color})`;
+
+      const modalImg = document.getElementById('modalImage');
+      modalImg.src = getPlantImageUrl(plant) || getFallbackPlaceholder(plant.binomial);
+      modalImg.onerror = () => { modalImg.src = getFallbackPlaceholder(plant.binomial); };
+
+      const locContainer = document.getElementById('modalLocations');
+      locContainer.innerHTML = plant.locations.map(l => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-white text-stone-800 rounded font-medium border border-stone-300 text-[11px]">
+          <i data-lucide="check" class="w-3 h-3 text-emerald-600"></i>
+          <strong>${l.zone}</strong> ${l.count && l.count !== 'Present' ? '<span class="text-stone-500">[' + l.count + ']</span>' : ''}
+        </span>
+      `).join('');
+
+      document.getElementById('modalHeight').textContent = plant.morphology?.height || '—';
+      document.getElementById('modalBark').textContent = plant.morphology?.bark || '—';
+      document.getElementById('modalLeaves').textContent = plant.morphology?.leaves || '—';
+      document.getElementById('modalStemRoots').textContent = plant.morphology?.stemRoots || '—';
+      document.getElementById('modalFlowers').textContent = plant.morphology?.flowers || '—';
+      document.getElementById('modalFruits').textContent = plant.morphology?.fruitsSeeds || '—';
+
+      document.getElementById('modalHabitat').textContent = plant.ecology?.habitat || '—';
+      document.getElementById('modalSoil').textContent = plant.ecology?.soil || '—';
+      document.getElementById('modalLightWater').textContent = plant.ecology?.lightWater || '—';
+      document.getElementById('modalTempPollination').textContent = plant.ecology?.tempPollinators || '—';
+
+      const usesBox = document.getElementById('modalUsesBox');
+      usesBox.innerHTML = `
+        <p><strong>Edible Parts:</strong> ${plant.uses?.edible || '—'}</p>
+        <p><strong>Medicinal Uses:</strong> ${plant.uses?.medicinal || '—'}</p>
+        <p><strong>Cultural &amp; Economic Importance:</strong> ${plant.uses?.culturalEconomic || '—'}</p>
+      `;
+
+      const primaryZone = plant.locations.length > 0 ? plant.locations[0].zone : "Campus";
+      const fallbackQuery = encodeURIComponent(`Justice Basheer Ahmed Sayeed College for Women, ${primaryZone}, Teynampet, Chennai`);
+      
+      const mapIframe = document.getElementById('modalMapIframe');
+      const directLink = document.getElementById('modalMapDirectLink');
+
+      if (plant.mapUrl && plant.mapUrl.trim() !== "") {
+        mapIframe.src = plant.mapUrl.includes('output=embed') ? plant.mapUrl : `https://maps.google.com/maps?q=${encodeURIComponent(plant.mapUrl)}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
+        directLink.href = plant.mapUrl;
+      } else {
+        mapIframe.src = `https://maps.google.com/maps?q=${fallbackQuery}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
+        directLink.href = `https://www.google.com/maps/search/?api=1&query=${fallbackQuery}`;
+      }
+
+      document.getElementById('specimenModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      activeModalPlantId = null;
+      document.getElementById('specimenModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      document.getElementById('modalMapIframe').src = '';
+    }
+
+    function openLightbox() {
+      const modalImg = document.getElementById('modalImage');
+      if (!modalImg || !modalImg.src) return;
+      document.getElementById('lightboxImg').src = modalImg.src;
+      document.getElementById('lightboxCaption').textContent = document.getElementById('modalBinomial').textContent + ' — ' + document.getElementById('modalCommonAndTamil').textContent;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function resetAllFilters() {
+      currentHabit = 'all';
+      currentFamily = 'all';
+      currentZone = 'all';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('familySelect').value = 'all';
+      document.getElementById('zoneSelect').value = 'all';
+      document.querySelectorAll('.filter-habit').forEach(b => {
+        b.classList.remove('bg-botanical-700', 'text-white', 'shadow-sm');
+        b.classList.add('bg-stone-100', 'text-stone-700');
+      });
+      document.querySelector('[data-filter="all"]').classList.add('bg-botanical-700', 'text-white', 'shadow-sm');
+      renderPlants();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('lightboxModal');
+        if (!lb.classList.contains('hidden')) {
+          closeLightbox();
+        } else {
+          closeModal();
+        }
+      }
+    });
+    document.getElementById('specimenModal').addEventListener('click', (e) => {
+      if (e.target.id === 'specimenModal') closeModal();
+    });
+  </script>
+</body>
+</html>
